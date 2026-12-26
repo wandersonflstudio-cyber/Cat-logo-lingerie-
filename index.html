@@ -818,7 +818,7 @@
     </div>
   </div>
 
-  <!-- PRODUTO FORM -->
+  <!-- PRODUTO FORM (UPLOAD DE ARQUIVOS) -->
   <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto" aria-hidden="true">
     <div role="dialog" aria-modal="true" class="bg-darkcard border border-gold/40 rounded-lg max-w-lg w-full p-6 space-y-4 my-8">
       <div class="flex justify-between items-center border-b border-neutral-800 pb-3">
@@ -841,8 +841,25 @@
           <div><label for="prodPrice" class="text-neutral-300 block mb-1">Preço (R$) *</label><input type="text" id="prodPrice" required inputmode="decimal" placeholder="189,90" oninput="maskPrice(this)" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
           <div><label for="prodInstallments" class="text-neutral-300 block mb-1">Parcelas</label><input type="number" id="prodInstallments" value="3" min="1" max="12" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
         </div>
-        <div><label for="prodImage" class="text-neutral-300 block mb-1">URL da Imagem Principal *</label><input type="url" id="prodImage" required class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
-        <div><label for="prodImages" class="text-neutral-300 block mb-1">Imagens Extras (uma por linha)</label><textarea id="prodImages" rows="2" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white"></textarea></div>
+
+        <div class="space-y-1.5">
+          <label for="prodImageFile" class="text-neutral-300 block">Foto Principal (arquivo do dispositivo) <span id="prodImageReqStar" class="text-gold">*</span></label>
+          <input type="file" id="prodImageFile" accept="image/*" onchange="previewMainImageFile(event)" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-gold file:text-black file:font-bold file:text-[11px] cursor-pointer" />
+          <p id="prodImageHint" class="text-[10px] text-neutral-400">JPG, PNG ou WebP. Otimizada automaticamente.</p>
+          <div id="prodImagePreview" class="hidden pt-1">
+            <img id="prodImagePreviewImg" src="" alt="Prévia da foto principal" class="w-24 h-32 object-cover rounded border border-gold/50" />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center">
+            <label for="prodImagesFiles" class="text-neutral-300 block">Fotos Extras (opcional, múltiplos arquivos)</label>
+            <button type="button" onclick="clearExtraProductImages()" class="text-[10px] text-red-400 hover:underline">Limpar extras</button>
+          </div>
+          <input type="file" id="prodImagesFiles" accept="image/*" multiple onchange="previewExtraImageFiles(event)" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-neutral-800 file:text-gold file:font-bold file:text-[11px] cursor-pointer" />
+          <div id="prodImagesPreview" class="flex gap-2 flex-wrap pt-1"></div>
+        </div>
+
         <div><label for="prodDescription" class="text-neutral-300 block mb-1">Descrição</label><textarea id="prodDescription" rows="2" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white"></textarea></div>
         <div><label for="prodComposition" class="text-neutral-300 block mb-1">Composição</label><input type="text" id="prodComposition" placeholder="Ex: 90% Poliamida, 10% Elastano" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
         <div><span class="text-neutral-300 block mb-1">Estoque por Tamanho</span>
@@ -967,6 +984,106 @@
         return parsed ?? fallback;
       } catch {
         return fallback;
+      }
+    }
+
+    // ============ UPLOAD & COMPRESSÃO DE FOTOS ============
+    let formMainImageData = "";
+    let formExtraImagesData = [];
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Falha ao ler arquivo."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function compressImageFile(file, maxSide = 1000, quality = 0.82) {
+      if (!file.type.startsWith("image/")) {
+        throw new Error("Selecione um arquivo de imagem válido.");
+      }
+      const dataUrl = await readFileAsDataUrl(file);
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxSide || height > maxSide) {
+            if (width >= height) {
+              height = Math.round((height * maxSide) / width);
+              width = maxSide;
+            } else {
+              width = Math.round((width * maxSide) / height);
+              height = maxSide;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          const outputType = file.type === "image/png" ? "image/png" : "image/jpeg";
+          const compressed = outputType === "image/png"
+            ? canvas.toDataURL("image/png")
+            : canvas.toDataURL("image/jpeg", quality);
+          resolve(compressed.length < dataUrl.length ? compressed : dataUrl);
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    function renderExtraImagesPreview() {
+      const wrap = document.getElementById("prodImagesPreview");
+      if (!wrap) return;
+      if (!formExtraImagesData.length) {
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = formExtraImagesData.map((src, idx) => `
+        <div class="relative w-16 h-20 rounded overflow-hidden border border-neutral-700">
+          <img src="${src}" alt="Foto extra ${idx + 1}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removeExtraProductImage(${idx})" aria-label="Remover foto extra" class="absolute top-0.5 right-0.5 bg-black/80 text-red-400 rounded-full w-4 h-4 text-[10px] flex items-center justify-center">&times;</button>
+        </div>
+      `).join("");
+    }
+
+    function removeExtraProductImage(index) {
+      formExtraImagesData.splice(index, 1);
+      renderExtraImagesPreview();
+    }
+
+    function clearExtraProductImages() {
+      formExtraImagesData = [];
+      const input = document.getElementById("prodImagesFiles");
+      if (input) input.value = "";
+      renderExtraImagesPreview();
+    }
+
+    async function previewMainImageFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        formMainImageData = await compressImageFile(file);
+        const preview = document.getElementById("prodImagePreview");
+        const img = document.getElementById("prodImagePreviewImg");
+        img.src = formMainImageData;
+        preview.classList.remove("hidden");
+      } catch (err) {
+        showToast(err.message || "Erro ao carregar imagem.", "error");
+      }
+    }
+
+    async function previewExtraImageFiles(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      try {
+        const compressedList = await Promise.all(files.map(f => compressImageFile(f)));
+        formExtraImagesData = [...formExtraImagesData, ...compressedList];
+        renderExtraImagesPreview();
+      } catch (err) {
+        showToast(err.message || "Erro ao carregar fotos extras.", "error");
       }
     }
 
@@ -1213,7 +1330,10 @@
     let currentDetailProductId = null;
     let lastOrderId = null;
 
-    function saveToStorage() { safeSetItem(localStorage, "mdm_produtos", JSON.stringify(products)); }
+    function saveToStorage() {
+      const ok = safeSetItem(localStorage, "mdm_produtos", JSON.stringify(products));
+      if (!ok) showToast("Limite de armazenamento atingido. Use fotos menores ou backup JSON.", "error");
+    }
     function saveCart() { safeSetItem(localStorage, "mdm_sacola", JSON.stringify(cart)); }
     function saveFavorites() { safeSetItem(localStorage, "mdm_favoritos", JSON.stringify(favorites)); }
     function saveClients() {
@@ -1267,7 +1387,7 @@
       input.value = v;
     }
 
-    // ============ ADMIN (CORRIGIDO) ============
+    // ============ ADMIN ============
     function getAdminCreds() {
       try {
         const raw = safeGetItem(localStorage, "mdm_admin_creds");
@@ -1317,21 +1437,9 @@
       const errEl = document.getElementById("setupError");
       errEl.classList.add("hidden");
 
-      if (user.length < 3) {
-        errEl.textContent = "O usuário deve ter pelo menos 3 caracteres.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      if (pass.length < 4) {
-        errEl.textContent = "A senha deve ter pelo menos 4 caracteres.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      if (pass !== confirmPass) {
-        errEl.textContent = "As senhas não coincidem.";
-        errEl.classList.remove("hidden");
-        return;
-      }
+      if (user.length < 3) { errEl.textContent = "O usuário deve ter pelo menos 3 caracteres."; errEl.classList.remove("hidden"); return; }
+      if (pass.length < 4) { errEl.textContent = "A senha deve ter pelo menos 4 caracteres."; errEl.classList.remove("hidden"); return; }
+      if (pass !== confirmPass) { errEl.textContent = "As senhas não coincidem."; errEl.classList.remove("hidden"); return; }
 
       try {
         const passHash = await hashPassword(pass);
@@ -1357,11 +1465,7 @@
       const errEl = document.getElementById("loginError");
       errEl.classList.add("hidden");
 
-      if (!creds) {
-        errEl.textContent = "Nenhuma conta admin cadastrada. Clique em Redefinir senha.";
-        errEl.classList.remove("hidden");
-        return;
-      }
+      if (!creds) { errEl.textContent = "Nenhuma conta admin cadastrada. Clique em Redefinir senha."; errEl.classList.remove("hidden"); return; }
 
       const inputHash = await hashPassword(pass);
       if (user.toLowerCase() === String(creds.user).toLowerCase() && inputHash === creds.passHash) {
@@ -1400,21 +1504,9 @@
       const confirmPass = document.getElementById("newAdminPassConfirm").value;
       const errEl = document.getElementById("changePassError");
       errEl.classList.add("hidden");
-      if (user.length < 3) {
-        errEl.textContent = "O usuário deve ter pelo menos 3 caracteres.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      if (pass.length < 4) {
-        errEl.textContent = "A senha deve ter pelo menos 4 caracteres.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      if (pass !== confirmPass) {
-        errEl.textContent = "As senhas não coincidem.";
-        errEl.classList.remove("hidden");
-        return;
-      }
+      if (user.length < 3) { errEl.textContent = "O usuário deve ter pelo menos 3 caracteres."; errEl.classList.remove("hidden"); return; }
+      if (pass.length < 4) { errEl.textContent = "A senha deve ter pelo menos 4 caracteres."; errEl.classList.remove("hidden"); return; }
+      if (pass !== confirmPass) { errEl.textContent = "As senhas não coincidem."; errEl.classList.remove("hidden"); return; }
       const passHash = await hashPassword(pass);
       const credsObj = { user, passHash };
       memoryStorage.adminCreds = credsObj;
@@ -1475,7 +1567,6 @@
     async function submitClientSignup(e) {
       e.preventDefault();
       if (!Array.isArray(clients)) clients = [];
-
       const submitBtn = e.target.querySelector('button[type="submit"]');
       const rawUser = document.getElementById("clientSignupUser").value.trim();
       const rawName = document.getElementById("clientSignupName").value.trim();
@@ -1484,50 +1575,16 @@
       const consent = document.getElementById("clientSignupConsent").checked;
       const errEl = document.getElementById("clientSignupError");
       errEl.classList.add("hidden");
-
-      if (rawUser.length < 3) {
-        errEl.textContent = "Informe um nome de usuário com pelo menos 3 caracteres.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      if (/\s/.test(rawUser)) {
-        errEl.textContent = "O nome de usuário não pode conter espaços.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      if (pass.length < 4) {
-        errEl.textContent = "A senha deve ter pelo menos 4 caracteres.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      if (pass !== confirmPass) {
-        errEl.textContent = "As senhas não coincidem.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      if (!consent) {
-        errEl.textContent = "Aceite a Política de Privacidade.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      if (clients.some(c => c && typeof c.user === "string" && c.user.toLowerCase() === rawUser.toLowerCase())) {
-        errEl.textContent = "Esse nome de usuário já está em uso.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-
+      if (rawUser.length < 3) { errEl.textContent = "Informe um nome de usuário com pelo menos 3 caracteres."; errEl.classList.remove("hidden"); return; }
+      if (/\s/.test(rawUser)) { errEl.textContent = "O nome de usuário não pode conter espaços."; errEl.classList.remove("hidden"); return; }
+      if (pass.length < 4) { errEl.textContent = "A senha deve ter pelo menos 4 caracteres."; errEl.classList.remove("hidden"); return; }
+      if (pass !== confirmPass) { errEl.textContent = "As senhas não coincidem."; errEl.classList.remove("hidden"); return; }
+      if (!consent) { errEl.textContent = "Aceite a Política de Privacidade."; errEl.classList.remove("hidden"); return; }
+      if (clients.some(c => c && typeof c.user === "string" && c.user.toLowerCase() === rawUser.toLowerCase())) { errEl.textContent = "Esse nome de usuário já está em uso."; errEl.classList.remove("hidden"); return; }
       if (submitBtn) submitBtn.disabled = true;
       try {
         const passHash = await hashPassword(pass);
-        const newClient = {
-          id: "c_" + Date.now(),
-          name: rawName || rawUser,
-          user: rawUser,
-          passHash,
-          addresses: [],
-          consentAt: new Date().toISOString(),
-          createdAt: new Date().toISOString()
-        };
+        const newClient = { id: "c_" + Date.now(), name: rawName || rawUser, user: rawUser, passHash, addresses: [], consentAt: new Date().toISOString(), createdAt: new Date().toISOString() };
         clients.push(newClient);
         saveClients();
         memoryStorage.clientId = newClient.id;
@@ -1536,7 +1593,6 @@
         enableClientUI();
         showToast(`Conta criada para @${rawUser}!`, "success");
       } catch (err) {
-        console.error(err);
         errEl.textContent = "Erro ao criar conta: " + (err && err.message ? err.message : "tente novamente.");
         errEl.classList.remove("hidden");
       } finally {
@@ -1760,15 +1816,9 @@
       calculateShipping();
     }
 
-    // ============ PEDIDOS (RASTREAMENTO) ============
+    // ============ PEDIDOS ============
     const ORDER_STATUS = ["Pendente", "Confirmado", "Enviado", "Entregue"];
-    const STATUS_COLORS = {
-      "Pendente": "text-amber-400",
-      "Confirmado": "text-blue-400",
-      "Enviado": "text-purple-400",
-      "Entregue": "text-green-400",
-      "Cancelado": "text-red-400"
-    };
+    const STATUS_COLORS = { "Pendente": "text-amber-400", "Confirmado": "text-blue-400", "Enviado": "text-purple-400", "Entregue": "text-green-400", "Cancelado": "text-red-400" };
     function nextOrderNumber() {
       const year = new Date().getFullYear();
       const countThisYear = orders.filter(o => o.number.startsWith(`#${year}`)).length + 1;
@@ -1781,19 +1831,13 @@
       const base = subtotal - discount;
       const ship = shippingCost || 0;
       const total = base + ship;
-
       const order = {
-        id: "o_" + Date.now(),
-        number: nextOrderNumber(),
-        clientId: c ? c.id : null,
-        clientName: c ? c.name : "Cliente não logado",
-        clientUser: c ? c.user : null,
+        id: "o_" + Date.now(), number: nextOrderNumber(), clientId: c ? c.id : null,
+        clientName: c ? c.name : "Cliente não logado", clientUser: c ? c.user : null,
         items: cart.map(i => ({ id: i.id, code: i.code, name: i.name, price: i.price, image: i.image, size: i.size, qty: i.qty })),
         subtotal, discount, couponCode: appliedCoupon ? appliedCoupon.code : null,
-        shipping: ship, cep: document.getElementById("cepInput").value,
-        total,
-        status: "Pendente",
-        createdAt: new Date().toISOString(),
+        shipping: ship, cep: document.getElementById("cepInput").value, total,
+        status: "Pendente", createdAt: new Date().toISOString(),
         history: [{ status: "Pendente", at: new Date().toISOString() }]
       };
       orders.unshift(order);
@@ -1837,7 +1881,6 @@
             <div class="flex justify-between"><span class="text-neutral-400">Status</span><span class="${STATUS_COLORS[o.status] || "text-neutral-400"} font-bold">${o.status}</span></div>
             <div class="flex justify-between"><span class="text-neutral-400">Total</span><span class="text-gold font-bold">${formatBRL(o.total)}</span></div>
           </div>
-
           <div>
             <h4 class="text-white font-bold uppercase text-[11px] mb-2">Timeline</h4>
             <div class="status-timeline">
@@ -1849,7 +1892,6 @@
               `).join("")}
             </div>
           </div>
-
           <div>
             <h4 class="text-white font-bold uppercase text-[11px] mb-2">Itens</h4>
             <div class="space-y-2">
@@ -1865,7 +1907,6 @@
               `).join("")}
             </div>
           </div>
-
           <div class="bg-black border border-neutral-800 rounded-lg p-3 space-y-1">
             <div class="flex justify-between text-neutral-400"><span>Subtotal</span><span class="text-white">${formatBRL(o.subtotal)}</span></div>
             ${o.discount > 0 ? `<div class="flex justify-between text-neutral-400"><span>Desconto${o.couponCode ? ` (${o.couponCode})` : ""}</span><span class="text-green-400">- ${formatBRL(o.discount)}</span></div>` : ""}
@@ -2383,7 +2424,7 @@
       }
     }
 
-    // ============ ADMIN TABLE ============
+    // ============ ADMIN TABLE & FORM ============
     function animateNumber(el, target) {
       const start = parseInt(el.textContent) || 0;
       if (start === target) return;
@@ -2423,8 +2464,19 @@
       animateNumber(document.getElementById("statLow"), lowStock);
       animateNumber(document.getElementById("statOut"), outStock);
     }
+
     function openProductForm(id = null) {
       openModal("productModal");
+      const fileInput = document.getElementById("prodImageFile");
+      const extraInput = document.getElementById("prodImagesFiles");
+      const reqStar = document.getElementById("prodImageReqStar");
+      const hint = document.getElementById("prodImageHint");
+      const previewBox = document.getElementById("prodImagePreview");
+      const previewImg = document.getElementById("prodImagePreviewImg");
+
+      fileInput.value = "";
+      extraInput.value = "";
+
       if (id) {
         const p = products.find(item => item.id === id);
         document.getElementById("productModalTitle").textContent = "Editar Produto";
@@ -2434,8 +2486,18 @@
         document.getElementById("prodName").value = p.name;
         document.getElementById("prodPrice").value = p.price.toFixed(2).replace(".", ",");
         document.getElementById("prodInstallments").value = p.installments;
-        document.getElementById("prodImage").value = p.image;
-        document.getElementById("prodImages").value = (p.images || []).join("\n");
+        formMainImageData = p.image || "";
+        formExtraImagesData = Array.isArray(p.images) ? p.images.slice() : [];
+        fileInput.required = false;
+        reqStar.classList.add("hidden");
+        hint.textContent = "Envie outro arquivo apenas se quiser substituir a foto atual.";
+        if (formMainImageData) {
+          previewImg.src = formMainImageData;
+          previewBox.classList.remove("hidden");
+        } else {
+          previewBox.classList.add("hidden");
+        }
+        renderExtraImagesPreview();
         document.getElementById("prodDescription").value = p.description || "";
         document.getElementById("prodComposition").value = p.composition || "";
         document.getElementById("stockP").value = p.stock.P || 0;
@@ -2453,14 +2515,21 @@
         document.getElementById("prodName").value = "";
         document.getElementById("prodPrice").value = "";
         document.getElementById("prodInstallments").value = 3;
-        document.getElementById("prodImage").value = "";
-        document.getElementById("prodImages").value = "";
+        formMainImageData = "";
+        formExtraImagesData = [];
+        fileInput.required = true;
+        reqStar.classList.remove("hidden");
+        hint.textContent = "JPG, PNG ou WebP. Otimizada automaticamente.";
+        previewImg.src = "";
+        previewBox.classList.add("hidden");
+        renderExtraImagesPreview();
         document.getElementById("prodDescription").value = "";
         document.getElementById("prodComposition").value = "";
         ["stockP","stockM","stockG","stockGG","stock48","stock50","stock52","stockUN"].forEach(k => document.getElementById(k).value = 0);
       }
     }
     function closeProductModal() { closeModal("productModal"); }
+
     function saveProduct(e) {
       e.preventDefault();
       const idVal = document.getElementById("prodId").value;
@@ -2471,7 +2540,10 @@
       if (products.some(p => p.code.toLowerCase() === code.toLowerCase() && p.id !== (idVal ? parseInt(idVal) : -1))) {
         showToast("Código já existe.", "error"); return;
       }
-      const extraImages = document.getElementById("prodImages").value.split("\n").map(s => s.trim()).filter(Boolean);
+      if (!formMainImageData) {
+        showToast("Selecione uma foto principal do dispositivo.", "error");
+        return;
+      }
       const existingProduct = idVal ? products.find(p => p.id === parseInt(idVal)) : null;
       const productData = {
         id: idVal ? parseInt(idVal) : Date.now(),
@@ -2480,8 +2552,8 @@
         name: document.getElementById("prodName").value.trim(),
         price,
         installments: parseInt(document.getElementById("prodInstallments").value) || 1,
-        image: document.getElementById("prodImage").value.trim(),
-        images: extraImages,
+        image: formMainImageData,
+        images: formExtraImagesData.slice(),
         description: document.getElementById("prodDescription").value.trim(),
         composition: document.getElementById("prodComposition").value.trim(),
         stock: {
@@ -2514,6 +2586,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url; a.download = "mania-de-mulher-backup.json"; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast("Backup gerado!", "success");
     }
     function importData(e) {
