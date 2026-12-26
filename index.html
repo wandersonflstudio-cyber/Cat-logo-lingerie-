@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mania de Mulher | Catálogo Oficial de Moda Íntima</title>
+  <meta name="description" content="Catálogo oficial Mania de Mulher: lingerie, conjuntos, camisolas, body & corselets, fantasias e plus size. Frete grátis acima de R$ 299." />
+  <meta name="theme-color" content="#121212" />
+  <meta property="og:title" content="Mania de Mulher | Catálogo Oficial" />
+  <meta property="og:description" content="Sensualidade, conforto e acabamento impecável. Peças do P ao 52." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://placehold.co/1200x630/121212/C49A6C?text=Mania+de+Mulher" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { darkbg: '#121212', darkcard: '#1a1a1a', gold: '#C49A6C', goldhover: '#b08657' },
+          fontFamily: { serif: ['"Cormorant Garamond"', 'serif'], sans: ['Montserrat', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { --gold: #C49A6C; --bg: #121212; --card: #1a1a1a; --text: #f5f5f5; }
+    body.light { --bg: #faf7f2; --card: #ffffff; --text: #1a1a1a; }
+    body { background-color: var(--bg); color: var(--text); font-family: 'Montserrat', sans-serif; transition: background-color .3s, color .3s; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; top: -40px; left: 8px; z-index: 100; background: var(--gold); color: #000; padding: 8px 14px; border-radius: 4px; font-size: 12px; font-weight: 700; transition: top .2s; }
+    .skip-link:focus { top: 8px; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--gold); z-index: 100; width: 0%; transition: width .1s; }
+
+    .toast-container { position: fixed; top: 80px; right: 16px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast { pointer-events: auto; min-width: 240px; max-width: 340px; padding: 12px 16px; border-radius: 8px; font-size: 12px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,.45); border-left: 4px solid var(--gold); background: var(--card); color: var(--text); animation: slideIn .25s ease-out; }
+    .toast.success { border-left-color: #22c55e; }
+    .toast.error { border-left-color: #ef4444; }
+    @keyframes slideIn { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(120%); opacity: 0; } }
+    .toast.leaving { animation: slideOut .25s ease-in forwards; }
+
+    .back-to-top { position: fixed; bottom: 196px; right: 16px; z-index: 40; width: 44px; height: 44px; border-radius: 9999px; background: var(--card); border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+    @media (min-width: 768px) { .back-to-top { bottom: 132px; } }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--gold); color: #000; }
+
+    .fav-btn.active { color: #ef4444; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .product-card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--gold), 0 12px 32px rgba(196,154,108,.18); }
+    .product-card .card-overlay { opacity: 0; transition: opacity .3s ease; }
+    .product-card:hover .card-overlay { opacity: 1; }
+
+    .badge-new { background: #22c55e; color: #000; }
+    .badge-low { background: #f59e0b; color: #000; }
+    .badge-discount { background: #ef4444; color: #fff; }
+
+    .filter-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--gold); color: var(--gold); font-size: 11px; padding: 4px 10px; border-radius: 9999px; }
+    .filter-chip button { color: var(--gold); font-weight: 700; }
+
+    .breadcrumb { font-size: 11px; color: #a3a3a3; }
+    .breadcrumb a:hover { color: var(--gold); }
+
+    .urgency-bar { background: linear-gradient(90deg, #7c2d12, #b45309, #7c2d12); color: #fef3c7; font-size: 11px; text-align: center; padding: 6px 12px; letter-spacing: .05em; }
+
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--card); border-top: 1px solid #262626; display: none; }
+    @media (max-width: 767px) { .bottom-nav { display: flex; } body { padding-bottom: 64px; } }
+
+    .modal-product-img { max-height: 70vh; object-fit: contain; }
+    .thumb { cursor: pointer; border: 2px solid transparent; transition: border-color .2s; }
+    .thumb.active { border-color: var(--gold); }
+
+    .trust-badge { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #a3a3a3; }
+    .trust-badge i { color: var(--gold); font-size: 14px; }
+
+    .newsletter-input { background: var(--card); border: 1px solid #404040; color: var(--text); }
+
+    .stat-number { font-variant-numeric: tabular-nums; }
+
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 9998; }
+
+    .status-timeline { display: flex; align-items: center; gap: 0; margin-top: 12px; }
+    .status-step { flex: 1; text-align: center; position: relative; font-size: 10px; color: #6b7280; }
+    .status-step .dot { width: 22px; height: 22px; border-radius: 9999px; background: #262626; border: 2px solid #404040; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #6b7280; }
+    .status-step.active .dot { background: var(--gold); border-color: var(--gold); color: #000; }
+    .status-step.active { color: var(--gold); font-weight: 700; }
+    .status-step::before { content: ''; position: absolute; top: 11px; left: -50%; width: 100%; height: 2px; background: #404040; z-index: -1; }
+    .status-step:first-child::before { display: none; }
+    .status-step.active::before { background: var(--gold); }
+
+    .strength-bar { height: 4px; border-radius: 2px; background: #262626; overflow: hidden; }
+    .strength-fill { height: 100%; width: 0%; transition: width .25s ease, background-color .25s ease; }
+
+    body.light .bg-black { background-color: #f0ebe3 !important; }
+    body.light .bg-darkbg { background-color: #faf7f2 !important; }
+    body.light .bg-darkcard { background-color: #ffffff !important; }
+    body.light .bg-neutral-950 { background-color: #f5f0e8 !important; }
+    body.light .bg-neutral-900 { background-color: #ede7dc !important; }
+    body.light .border-neutral-800 { border-color: #d6cfc4 !important; }
+    body.light .border-neutral-700 { border-color: #c4bbad !important; }
+    body.light .text-white { color: #1a1a1a !important; }
+    body.light .text-neutral-400 { color: #6b6459 !important; }
+    body.light .text-neutral-300 { color: #4a443c !important; }
+    body.light .text-neutral-500 { color: #8a8275 !important; }
+    body.light .bg-neutral-800 { background-color: #e5ded3 !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <a href="#vitrine" class="skip-link">Pular para o catálogo</a>
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- BARRA DE URGÊNCIA -->
+  <div class="urgency-bar" id="urgencyBar">
+    <i class="fa-solid fa-fire mr-1" aria-hidden="true"></i>
+    Frete grátis acima de R$ 299 — oferta termina em <span id="countdown" class="font-bold">23:59:59</span>
+  </div>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="bg-black border-b border-neutral-800 text-xs py-2 px-3 md:px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-3 text-[11px] text-neutral-400">
+        <span><i class="fa-solid fa-truck-fast text-gold mr-1" aria-hidden="true"></i> Frete Grátis acima de R$ 299,00</span>
+        <button onclick="openSizeModal()" class="hover:text-gold transition underline">
+          <i class="fa-solid fa-ruler-horizontal mr-1" aria-hidden="true"></i> Tabela de Tamanhos
+        </button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" aria-label="Alternar tema" class="text-neutral-300 hover:text-gold transition" title="Alternar tema">
+          <i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i>
+        </button>
+        <a id="topInstaLink" href="#" target="_blank" rel="noopener" class="text-neutral-300 hover:text-gold transition flex items-center gap-1">
+          <i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i> <span class="hidden sm:inline">Instagram</span>
+        </a>
+        <a id="topWhatsLink" href="#" target="_blank" rel="noopener" class="text-neutral-300 hover:text-green-400 transition flex items-center gap-1">
+          <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> <span class="hidden sm:inline">WhatsApp</span>
+        </a>
+        <button id="clientToggleBtn" onclick="handleClientClick()" class="bg-neutral-900 border border-gold/40 text-gold px-2.5 py-1 rounded hover:bg-gold hover:text-black transition font-medium text-[11px]">
+          <i class="fa-solid fa-user mr-1" aria-hidden="true"></i> <span id="clientBtnText">Área do Cliente</span>
+        </button>
+        <button id="adminToggleBtn" onclick="handleAdminClick()" class="bg-neutral-900 border border-gold/40 text-gold px-2.5 py-1 rounded hover:bg-gold hover:text-black transition font-medium text-[11px]">
+          <i class="fa-solid fa-lock mr-1" aria-hidden="true"></i> <span id="adminBtnText">Área Admin</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO -->
+  <header class="bg-darkbg/95 backdrop-blur sticky top-0 z-40 border-b border-neutral-800">
+    <div class="max-w-7xl mx-auto px-3 md:px-4 py-3 md:py-4 flex items-center justify-between gap-3">
+      <div class="hidden md:flex items-center bg-darkcard border border-neutral-800 rounded-full px-3 py-1.5 w-64">
+        <i class="fa-solid fa-magnifying-glass text-neutral-500 text-xs mr-2" aria-hidden="true"></i>
+        <input type="text" id="searchInput" oninput="renderProducts()" placeholder="Buscar modelo ou código..." aria-label="Buscar produtos" class="bg-transparent text-xs text-white focus:outline-none w-full" />
+      </div>
+      <a href="#" onclick="resetFilters(); return false;" class="text-left md:text-center">
+        <h1 class="font-serif text-2xl md:text-4xl font-bold tracking-widest text-gold uppercase leading-none">MANIA DE MULHER</h1>
+        <p class="text-[9px] md:text-[10px] tracking-[0.25em] text-neutral-400 uppercase mt-0.5">Catálogo & Moda Íntima</p>
+      </a>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleFavoritesDrawer()" aria-label="Lista de desejos" class="relative flex items-center gap-1 bg-darkcard border border-neutral-800 hover:border-gold px-3 py-2 rounded-full transition">
+          <i class="fa-solid fa-heart text-gold text-base" aria-hidden="true"></i>
+          <span id="headerFavCount" class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center" aria-live="polite">0</span>
+        </button>
+        <button onclick="toggleCart()" aria-label="Sacola de compras" class="relative flex items-center gap-2 bg-darkcard border border-neutral-800 hover:border-gold px-3 py-2 rounded-full transition">
+          <i class="fa-solid fa-bag-shopping text-gold text-base" aria-hidden="true"></i>
+          <div class="text-left">
+            <p class="text-[9px] text-neutral-400 leading-none">Sacola</p>
+            <p id="headerCartTotal" class="text-xs font-semibold text-white">R$ 0,00</p>
+          </div>
+          <span id="headerCartCount" class="absolute -top-1.5 -right-1.5 bg-gold text-black text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+    <nav aria-label="Categorias" class="bg-darkcard border-t border-neutral-800 overflow-x-auto">
+      <ul class="max-w-7xl mx-auto px-3 md:px-4 flex items-center justify-start md:justify-center gap-5 py-2.5 text-[11px] md:text-xs font-medium uppercase tracking-wider whitespace-nowrap">
+        <li><button onclick="filterCategory('Todos')" class="cat-btn text-gold font-bold">Todas as Peças</button></li>
+        <li><button onclick="filterCategory('Conjuntos')" class="cat-btn hover:text-gold transition">Conjuntos</button></li>
+        <li><button onclick="filterCategory('Lingerie Sexy')" class="cat-btn hover:text-gold transition">Lingerie Sexy</button></li>
+        <li><button onclick="filterCategory('Camisolas e Robes')" class="cat-btn hover:text-gold transition">Camisolas & Robes</button></li>
+        <li><button onclick="filterCategory('Body & Corselets')" class="cat-btn hover:text-gold transition">Body & Corselets</button></li>
+        <li><button onclick="filterCategory('Fantasias')" class="cat-btn hover:text-gold transition">Fantasias</button></li>
+        <li><button onclick="filterCategory('Plus Size')" class="cat-btn hover:text-gold transition">Plus Size</button></li>
+        <li><button onclick="filterCategory('Acessórios')" class="cat-btn hover:text-gold transition">Acessórios</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative border-b border-neutral-800 overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1600&q=80" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-25" />
+      <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/30"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 py-12 md:py-20 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="max-w-xl space-y-3 text-center md:text-left">
+        <span class="inline-block border border-gold/50 text-gold text-[10px] uppercase tracking-[0.25em] px-3 py-1 rounded-full">Coleção 2026</span>
+        <h2 class="font-serif text-3xl md:text-6xl font-bold text-white leading-tight">
+          Sensualidade, conforto e <span class="text-gold italic">acabamento impecável</span>
+        </h2>
+        <p class="text-xs md:text-sm text-neutral-300">
+          Peças desenvolvidas para realçar sua beleza. Do P ao 52, com envio discreto para todo o Brasil.
+        </p>
+        <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
+          <a href="#vitrine" class="bg-gold text-black font-semibold text-xs uppercase tracking-wider px-6 py-3 rounded hover:bg-goldhover transition">Ver Catálogo</a>
+          <button onclick="openSizeModal()" class="border border-neutral-500 text-white text-xs uppercase tracking-wider px-6 py-3 rounded hover:border-gold transition">Guia de Medidas</button>
+        </div>
+        <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-3">
+          <span class="trust-badge"><i class="fa-solid fa-lock" aria-hidden="true"></i> Compra segura</span>
+          <span class="trust-badge"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Troca grátis</span>
+          <span class="trust-badge"><i class="fa-solid fa-box" aria-hidden="true"></i> Envio discreto</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 w-full md:w-auto max-w-md">
+        <div class="bg-darkcard/80 backdrop-blur border border-neutral-800 p-3 rounded-lg">
+          <i class="fa-solid fa-gem text-gold text-base mb-1" aria-hidden="true"></i>
+          <h3 class="text-[11px] font-bold uppercase text-white">Alta Qualidade</h3>
+          <p class="text-[10px] text-neutral-400">Rendas e cetim premium.</p>
+        </div>
+        <div class="bg-darkcard/80 backdrop-blur border border-neutral-800 p-3 rounded-lg">
+          <i class="fa-solid fa-box-open text-gold text-base mb-1" aria-hidden="true"></i>
+          <h3 class="text-[11px] font-bold uppercase text-white">Pronta-Entrega</h3>
+          <p class="text-[10px] text-neutral-400">Estoque em tempo real.</p>
+        </div>
+        <div class="bg-darkcard/80 backdrop-blur border border-neutral-800 p-3 rounded-lg">
+          <i class="fa-solid fa-ruler text-gold text-base mb-1" aria-hidden="true"></i>
+          <h3 class="text-[11px] font-bold uppercase text-white">Do P ao 52</h3>
+          <p class="text-[10px] text-neutral-400">Modelagem anatômica.</p>
+        </div>
+        <div class="bg-darkcard/80 backdrop-blur border border-neutral-800 p-3 rounded-lg">
+          <i class="fa-brands fa-whatsapp text-gold text-base mb-1" aria-hidden="true"></i>
+          <h3 class="text-[11px] font-bold uppercase text-white">Compra Rápida</h3>
+          <p class="text-[10px] text-neutral-400">Pedido via WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINEL ADMIN -->
+  <section id="adminPanel" class="hidden bg-neutral-950 border-b-2 border-gold py-8 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-gold font-bold">Modo Administrador</span>
+          <h2 class="font-serif text-3xl text-white">Gerenciamento de Catálogo e Estoque</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openProductForm()" class="bg-gold text-black font-bold text-xs uppercase px-4 py-2.5 rounded hover:bg-goldhover transition"><i class="fa-solid fa-plus mr-1" aria-hidden="true"></i> Novo Produto</button>
+          <button onclick="openPasswordModal()" class="bg-neutral-800 border border-gold/40 text-gold text-xs px-3 py-2.5 rounded hover:bg-neutral-700 transition"><i class="fa-solid fa-key mr-1" aria-hidden="true"></i> Alterar Senha</button>
+          <button onclick="exportData()" class="bg-neutral-800 text-neutral-200 text-xs px-3 py-2.5 rounded hover:bg-neutral-700 transition"><i class="fa-solid fa-download mr-1" aria-hidden="true"></i> Backup JSON</button>
+          <label class="bg-neutral-800 text-neutral-200 text-xs px-3 py-2.5 rounded hover:bg-neutral-700 transition cursor-pointer"><i class="fa-solid fa-upload mr-1" aria-hidden="true"></i> Restaurar<input type="file" accept=".json" onchange="importData(event)" class="hidden" /></label>
+          <button onclick="logoutAdmin()" class="bg-red-950/60 border border-red-800 text-red-300 text-xs px-3 py-2.5 rounded hover:bg-red-900 transition"><i class="fa-solid fa-right-from-bracket mr-1" aria-hidden="true"></i> Sair</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="bg-darkcard border border-neutral-800 p-4 rounded"><p class="text-xs text-neutral-400">Total de Modelos</p><p id="statModels" class="stat-number text-2xl font-bold text-white mt-1">0</p></div>
+        <div class="bg-darkcard border border-neutral-800 p-4 rounded"><p class="text-xs text-neutral-400">Peças em Estoque</p><p id="statUnits" class="stat-number text-2xl font-bold text-gold mt-1">0</p></div>
+        <div class="bg-darkcard border border-neutral-800 p-4 rounded"><p class="text-xs text-neutral-400">Estoque Baixo</p><p id="statLow" class="stat-number text-2xl font-bold text-amber-400 mt-1">0</p></div>
+        <div class="bg-darkcard border border-neutral-800 p-4 rounded"><p class="text-xs text-neutral-400">Esgotados</p><p id="statOut" class="stat-number text-2xl font-bold text-red-400 mt-1">0</p></div>
+      </div>
+      <div class="overflow-x-auto bg-darkcard border border-neutral-800 rounded-lg">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-black text-neutral-400 uppercase border-b border-neutral-800">
+            <tr>
+              <th class="p-3" scope="col">Ref.</th>
+              <th class="p-3" scope="col">Produto</th>
+              <th class="p-3" scope="col">Categoria</th>
+              <th class="p-3" scope="col">Preço</th>
+              <th class="p-3" scope="col">Estoque</th>
+              <th class="p-3 text-right" scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody" class="divide-y divide-neutral-800"></tbody>
+        </table>
+      </div>
+
+      <!-- TABELA DE PEDIDOS (ADMIN) -->
+      <div class="mt-10">
+        <div class="flex justify-between items-center mb-4">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-gold font-bold">Pedidos</span>
+            <h3 class="font-serif text-2xl text-white">Histórico de Pedidos</h3>
+          </div>
+          <span id="adminOrdersCount" class="text-xs text-neutral-400">0 pedidos</span>
+        </div>
+        <div class="overflow-x-auto bg-darkcard border border-neutral-800 rounded-lg">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-black text-neutral-400 uppercase border-b border-neutral-800">
+              <tr>
+                <th class="p-3" scope="col">Nº</th>
+                <th class="p-3" scope="col">Cliente</th>
+                <th class="p-3" scope="col">Data</th>
+                <th class="p-3" scope="col">Total</th>
+                <th class="p-3" scope="col">Status</th>
+                <th class="p-3 text-right" scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody" class="divide-y divide-neutral-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINEL CLIENTE -->
+  <section id="clientPanel" class="hidden bg-neutral-950 border-b-2 border-gold py-8 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-gold font-bold">Área do Cliente</span>
+          <h2 class="font-serif text-3xl text-white">Meus Dados e Endereços</h2>
+          <p id="clientWelcome" class="text-xs text-neutral-400 mt-1">Bem-vinda!</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openAddressForm()" class="bg-gold text-black font-bold text-xs uppercase px-4 py-2.5 rounded hover:bg-goldhover transition"><i class="fa-solid fa-location-dot mr-1" aria-hidden="true"></i> Novo Endereço</button>
+          <button onclick="openChangeClientPassword()" class="bg-neutral-800 border border-gold/40 text-gold text-xs px-3 py-2.5 rounded hover:bg-neutral-700 transition"><i class="fa-solid fa-key mr-1" aria-hidden="true"></i> Alterar Senha</button>
+          <button onclick="deleteClientAccount()" class="bg-neutral-800 border border-red-800 text-red-300 text-xs px-3 py-2.5 rounded hover:bg-red-900 transition"><i class="fa-solid fa-user-xmark mr-1" aria-hidden="true"></i> Excluir Conta</button>
+          <button onclick="logoutClient()" class="bg-red-950/60 border border-red-800 text-red-300 text-xs px-3 py-2.5 rounded hover:bg-red-900 transition"><i class="fa-solid fa-right-from-bracket mr-1" aria-hidden="true"></i> Sair</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-2 border-b border-neutral-800 mb-5" role="tablist">
+        <button role="tab" id="tabAddresses" onclick="showClientTab('addresses')" class="px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 border-gold text-gold">Endereços</button>
+        <button role="tab" id="tabOrders" onclick="showClientTab('orders')" class="px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-neutral-400 hover:text-gold">Meus Pedidos</button>
+      </div>
+
+      <!-- Tab Endereços -->
+      <div id="clientTabAddresses">
+        <div id="addressList" class="space-y-3"></div>
+        <div id="noAddressBox" class="hidden bg-darkcard border border-neutral-800 rounded-lg p-8 text-center">
+          <i class="fa-solid fa-location-dot text-gold text-3xl mb-3" aria-hidden="true"></i>
+          <h3 class="text-white font-semibold mb-1">Você ainda não cadastrou endereços</h3>
+          <p class="text-neutral-400 text-xs mb-4">Cadastre um endereço para agilizar suas compras.</p>
+          <button onclick="openAddressForm()" class="bg-gold text-black font-bold text-xs uppercase px-5 py-2.5 rounded hover:bg-goldhover transition"><i class="fa-solid fa-plus mr-1" aria-hidden="true"></i> Cadastrar Endereço</button>
+        </div>
+      </div>
+
+      <!-- Tab Pedidos -->
+      <div id="clientTabOrders" class="hidden">
+        <div id="clientOrdersList" class="space-y-3"></div>
+        <div id="noOrdersBox" class="hidden bg-darkcard border border-neutral-800 rounded-lg p-8 text-center">
+          <i class="fa-solid fa-box text-gold text-3xl mb-3" aria-hidden="true"></i>
+          <h3 class="text-white font-semibold mb-1">Você ainda não fez pedidos</h3>
+          <p class="text-neutral-400 text-xs">Quando finalizar uma compra, ela aparecerá aqui.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VITRINE -->
+  <main id="vitrine" class="max-w-7xl mx-auto px-3 md:px-4 py-6 md:py-10 flex-1 w-full">
+    <nav class="breadcrumb mb-4" aria-label="Navegação estrutural">
+      <a href="#" onclick="resetFilters(); return false;" class="hover:text-gold">Início</a>
+      <span class="mx-1">›</span>
+      <span id="breadcrumbCategory">Todas as Peças</span>
+    </nav>
+    <div class="flex flex-col lg:flex-row gap-6 md:gap-8">
+      <aside class="w-full lg:w-64 shrink-0 space-y-6" aria-label="Filtros">
+        <div class="bg-darkcard border border-neutral-800 rounded-lg p-4 md:p-5 space-y-4">
+          <div class="flex justify-between items-center border-b border-neutral-800 pb-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gold">Filtros</h3>
+            <button onclick="resetFilters()" class="text-[11px] text-neutral-400 hover:text-white underline">Limpar</button>
+          </div>
+          <div class="md:hidden">
+            <label for="searchInputMobile" class="text-[11px] text-neutral-400 uppercase block mb-1">Buscar</label>
+            <input id="searchInputMobile" type="text" oninput="document.getElementById('searchInput').value=this.value; renderProducts()" placeholder="Nome ou código..." class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label for="sortSelect" class="text-[11px] text-neutral-400 uppercase block mb-1.5">Ordenar por</label>
+            <select id="sortSelect" onchange="renderProducts()" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-xs text-white focus:border-gold focus:outline-none">
+              <option value="default">Destaques</option>
+              <option value="price-asc">Menor Preço</option>
+              <option value="price-desc">Maior Preço</option>
+              <option value="newest">Novidades</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] text-neutral-400 uppercase block mb-1.5">Faixa de preço (R$)</label>
+            <div class="flex gap-2">
+              <input type="number" id="priceMin" oninput="renderProducts()" placeholder="Mín" min="0" class="w-1/2 bg-darkbg border border-neutral-700 rounded px-2 py-1.5 text-xs text-white" />
+              <input type="number" id="priceMax" oninput="renderProducts()" placeholder="Máx" min="0" class="w-1/2 bg-darkbg border border-neutral-700 rounded px-2 py-1.5 text-xs text-white" />
+            </div>
+          </div>
+          <div>
+            <span class="text-[11px] text-neutral-400 uppercase block mb-1.5">Tamanho</span>
+            <div class="flex flex-wrap gap-1.5" id="sizeFilterGroup">
+              <button onclick="toggleSizeFilter('Todos')" aria-pressed="true" class="size-filter-btn bg-gold text-black font-bold text-xs px-2.5 py-1 rounded">Todos</button>
+              <button onclick="toggleSizeFilter('P')" aria-pressed="false" class="size-filter-btn bg-darkbg border border-neutral-700 text-xs px-2.5 py-1 rounded hover:border-gold">P</button>
+              <button onclick="toggleSizeFilter('M')" aria-pressed="false" class="size-filter-btn bg-darkbg border border-neutral-700 text-xs px-2.5 py-1 rounded hover:border-gold">M</button>
+              <button onclick="toggleSizeFilter('G')" aria-pressed="false" class="size-filter-btn bg-darkbg border border-neutral-700 text-xs px-2.5 py-1 rounded hover:border-gold">G</button>
+              <button onclick="toggleSizeFilter('GG')" aria-pressed="false" class="size-filter-btn bg-darkbg border border-neutral-700 text-xs px-2.5 py-1 rounded hover:border-gold">GG</button>
+              <button onclick="toggleSizeFilter('48')" aria-pressed="false" class="size-filter-btn bg-darkbg border border-neutral-700 text-xs px-2.5 py-1 rounded hover:border-gold">48</button>
+              <button onclick="toggleSizeFilter('50')" aria-pressed="false" class="size-filter-btn bg-darkbg border border-neutral-700 text-xs px-2.5 py-1 rounded hover:border-gold">50</button>
+              <button onclick="toggleSizeFilter('52')" aria-pressed="false" class="size-filter-btn bg-darkbg border border-neutral-700 text-xs px-2.5 py-1 rounded hover:border-gold">52</button>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-neutral-800">
+            <label class="flex items-center gap-2 text-xs text-neutral-300 cursor-pointer">
+              <input type="checkbox" id="inStockOnly" onchange="renderProducts()" class="accent-[#C49A6C]" />
+              Mostrar apenas disponíveis
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <div class="flex-1">
+        <div class="flex justify-between items-center mb-3 md:mb-4">
+          <h2 id="currentCategoryTitle" class="font-serif text-2xl md:text-3xl text-white">Todas as Peças</h2>
+          <span id="productCountLabel" class="text-xs text-neutral-400" aria-live="polite">0 produtos</span>
+        </div>
+        <div id="activeFilters" class="flex flex-wrap gap-2 mb-4"></div>
+        <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6"></div>
+        <div id="loadMoreWrap" class="hidden mt-8 text-center">
+          <button onclick="loadMoreProducts()" class="bg-darkcard border border-gold/50 text-gold hover:bg-gold hover:text-black font-bold text-xs uppercase tracking-wider px-6 py-3 rounded transition">
+            <i class="fa-solid fa-chevron-down mr-1" aria-hidden="true"></i> Carregar mais
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SELOS -->
+  <section class="bg-black border-t border-neutral-800 py-8 px-4">
+    <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+      <div><i class="fa-solid fa-lock text-gold text-2xl mb-2" aria-hidden="true"></i><p class="text-xs font-bold text-white">Compra Segura</p><p class="text-[10px] text-neutral-400">Dados protegidos</p></div>
+      <div><i class="fa-solid fa-arrows-rotate text-gold text-2xl mb-2" aria-hidden="true"></i><p class="text-xs font-bold text-white">Troca Grátis</p><p class="text-[10px] text-neutral-400">Primeira troca</p></div>
+      <div><i class="fa-solid fa-box text-gold text-2xl mb-2" aria-hidden="true"></i><p class="text-xs font-bold text-white">Envio Discreto</p><p class="text-[10px] text-neutral-400">Embalagem neutra</p></div>
+      <div><i class="fa-solid fa-truck-fast text-gold text-2xl mb-2" aria-hidden="true"></i><p class="text-xs font-bold text-white">Todo Brasil</p><p class="text-[10px] text-neutral-400">Frete grátis acima R$ 299</p></div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-black border-t border-neutral-800 text-neutral-400 text-xs mt-0">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="font-serif text-2xl text-gold font-bold mb-3">MANIA DE MULHER</h3>
+        <p class="leading-relaxed">Peças desenvolvidas para realçar sua beleza e confiança.</p>
+        <div class="flex gap-3 mt-4">
+          <a id="footerInstaLink" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full bg-darkcard border border-neutral-800 flex items-center justify-center text-white hover:border-gold hover:text-gold transition"><i class="fa-brands fa-instagram text-base" aria-hidden="true"></i></a>
+          <a id="footerWhatsLink" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-darkcard border border-neutral-800 flex items-center justify-center text-white hover:border-green-500 hover:text-green-400 transition"><i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider mb-3">Informações</h4>
+        <ul class="space-y-2">
+          <li><button onclick="openSizeModal()" class="hover:text-gold transition">Tabela de Medidas</button></li>
+          <li><button onclick="toggleCart()" class="hover:text-gold transition">Simular Frete</button></li>
+          <li><button onclick="openPrivacyModal()" class="hover:text-gold transition">Política de Privacidade</button></li>
+          <li><a href="#vitrine" class="hover:text-gold transition">Catálogo Completo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider mb-3">Atendimento</h4>
+        <p class="mb-2"><i class="fa-brands fa-whatsapp text-gold mr-1" aria-hidden="true"></i> WhatsApp: <span id="displayPhone">+55 (31) 99999-9999</span></p>
+        <p class="mb-2"><i class="fa-brands fa-instagram text-gold mr-1" aria-hidden="true"></i> Instagram: <span id="displayInsta">@maniademulher</span></p>
+        <p><i class="fa-solid fa-shield-halved text-gold mr-1" aria-hidden="true"></i> Compra Segura • Envio para todo o Brasil</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider mb-3">Newsletter</h4>
+        <p class="text-[11px] mb-3">Receba lançamentos e cupons exclusivos.</p>
+        <form onsubmit="subscribeNewsletter(event)" class="space-y-2">
+          <input type="email" id="newsletterEmail" required placeholder="seu@email.com" class="newsletter-input w-full rounded px-3 py-2 text-xs focus:border-gold focus:outline-none" />
+          <button type="submit" class="w-full bg-gold text-black font-bold text-xs uppercase py-2 rounded hover:bg-goldhover transition">Inscrever</button>
+        </form>
+      </div>
+    </div>
+    <div class="border-t border-neutral-900 py-4 text-center text-[11px] text-neutral-600">
+      © 2026 Mania de Mulher — Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- FLUTUANTES -->
+  <div class="fixed bottom-20 md:bottom-4 right-4 z-40 flex flex-col gap-2.5">
+    <a id="floatInstaLink" href="#" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram" class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-700 text-white shadow-lg flex items-center justify-center text-xl hover:scale-110 transition"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+    <a id="floatWhatsLink" href="#" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp" class="w-12 h-12 rounded-full bg-green-600 text-white shadow-lg flex items-center justify-center text-2xl hover:scale-110 transition"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+  </div>
+
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+
+  <!-- BOTTOM NAV MOBILE -->
+  <nav class="bottom-nav" aria-label="Navegação mobile">
+    <a href="#vitrine" class="flex-1 flex flex-col items-center justify-center py-2 text-gold"><i class="fa-solid fa-store text-base" aria-hidden="true"></i><span class="text-[9px] mt-0.5">Catálogo</span></a>
+    <button onclick="toggleFavoritesDrawer()" class="flex-1 flex flex-col items-center justify-center py-2 text-neutral-400"><i class="fa-solid fa-heart text-base" aria-hidden="true"></i><span class="text-[9px] mt-0.5">Desejos</span></button>
+    <button onclick="handleClientClick()" class="flex-1 flex flex-col items-center justify-center py-2 text-neutral-400"><i class="fa-solid fa-user text-base" aria-hidden="true"></i><span class="text-[9px] mt-0.5">Conta</span></button>
+    <button onclick="toggleCart()" class="flex-1 flex flex-col items-center justify-center py-2 text-neutral-400 relative"><i class="fa-solid fa-bag-shopping text-base" aria-hidden="true"></i><span class="text-[9px] mt-0.5">Sacola</span><span id="bottomCartCount" class="absolute top-1 right-1/4 bg-gold text-black text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span></button>
+  </nav>
+
+  <!-- SACOLA -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" class="absolute right-0 top-0 h-full w-full max-w-md bg-darkcard border-l border-neutral-800 flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-neutral-800 flex justify-between items-center">
+        <h3 id="cartDrawerTitle" class="font-serif text-2xl text-gold"><i class="fa-solid fa-bag-shopping mr-2" aria-hidden="true"></i>Minha Sacola</h3>
+        <div class="flex items-center gap-2">
+          <button onclick="clearCart()" aria-label="Esvaziar sacola" class="text-[11px] text-neutral-400 hover:text-red-400 underline mr-2">Esvaziar</button>
+          <button onclick="toggleCart()" aria-label="Fechar sacola" class="text-neutral-400 hover:text-white text-xl">&times;</button>
+        </div>
+      </div>
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="p-5 bg-black border-t border-neutral-800 space-y-4">
+        <div>
+          <label for="couponInput" class="text-[11px] text-neutral-400 uppercase block mb-1">Cupom</label>
+          <div class="flex gap-2">
+            <input type="text" id="couponInput" placeholder="Digite o cupom" class="flex-1 bg-darkcard border border-neutral-700 rounded px-3 py-2 text-xs text-white uppercase focus:border-gold focus:outline-none" />
+            <button onclick="applyCoupon()" class="bg-neutral-800 hover:bg-gold hover:text-black text-white text-xs font-semibold px-4 py-2 rounded transition">Aplicar</button>
+          </div>
+          <p id="couponResult" class="text-[11px] text-gold mt-1.5" aria-live="polite"></p>
+        </div>
+        <div>
+          <label for="cepInput" class="text-[11px] text-neutral-400 uppercase block mb-1">CEP</label>
+          <div class="flex gap-2">
+            <input type="text" id="cepInput" maxlength="9" inputmode="numeric" placeholder="00000-000" oninput="maskCep(this)" class="flex-1 bg-darkcard border border-neutral-700 rounded px-3 py-2 text-xs text-white focus:border-gold focus:outline-none" />
+            <button onclick="calculateShipping()" class="bg-neutral-800 hover:bg-gold hover:text-black text-white text-xs font-semibold px-4 py-2 rounded transition">Calcular</button>
+          </div>
+          <button onclick="useClientAddress()" class="text-[11px] text-gold underline mt-1.5 block">Usar meu endereço cadastrado</button>
+          <p id="shippingResult" class="text-[11px] text-gold mt-1.5" aria-live="polite"></p>
+        </div>
+        <div class="space-y-1 text-xs border-t border-neutral-800 pt-3">
+          <div class="flex justify-between text-neutral-400"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+          <div class="flex justify-between text-neutral-400" id="discountRow" style="display:none"><span>Desconto</span><span id="cartDiscount" class="text-green-400">- R$ 0,00</span></div>
+          <div class="flex justify-between text-neutral-400"><span>Frete</span><span id="cartShipping">A calcular</span></div>
+          <div class="flex justify-between text-base font-bold text-white pt-1"><span>Total</span><span id="cartGrandTotal" class="text-gold">R$ 0,00</span></div>
+        </div>
+        <div class="flex flex-col gap-2 pt-2 border-t border-neutral-800">
+          <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold text-xs uppercase tracking-wider py-3.5 rounded flex items-center justify-center gap-2 transition">
+            <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Finalizar compra no WhatsApp
+          </button>
+          <button onclick="toggleCart(false)" class="w-full bg-transparent border border-neutral-700 text-neutral-300 hover:border-gold hover:text-gold font-semibold text-xs uppercase tracking-wider py-3 rounded flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-arrow-left text-[11px]" aria-hidden="true"></i> Continuar comprando
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAVORITOS -->
+  <div id="favoritesDrawer" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div onclick="toggleFavoritesDrawer()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div role="dialog" aria-modal="true" class="absolute right-0 top-0 h-full w-full max-w-md bg-darkcard border-l border-neutral-800 flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-neutral-800 flex justify-between items-center">
+        <h3 class="font-serif text-2xl text-gold"><i class="fa-solid fa-heart mr-2" aria-hidden="true"></i>Lista de Desejos</h3>
+        <button onclick="toggleFavoritesDrawer()" aria-label="Fechar" class="text-neutral-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div id="favoritesContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PRODUTO -->
+  <div id="productDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto" aria-hidden="true">
+    <div role="dialog" aria-modal="true" class="bg-darkcard border border-gold/40 rounded-lg max-w-4xl w-full p-0 my-8 overflow-hidden">
+      <div class="flex justify-between items-center p-4 border-b border-neutral-800">
+        <h3 class="font-serif text-2xl text-gold" id="detailModalTitle">Detalhes do Produto</h3>
+        <button onclick="closeProductDetail()" aria-label="Fechar" class="text-neutral-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div id="productDetailContent" class="grid grid-cols-1 md:grid-cols-2 gap-0 max-h-[80vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- CONFIRMAÇÃO DE CHECKOUT -->
+  <div id="checkoutConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" aria-hidden="true">
+    <div role="dialog" aria-modal="true" class="bg-darkcard border border-gold/40 rounded-lg max-w-sm w-full p-6 space-y-4">
+      <div class="flex justify-between items-center border-b border-neutral-800 pb-3">
+        <h3 class="font-serif text-2xl text-gold"><i class="fa-brands fa-whatsapp mr-2" aria-hidden="true"></i>Confirmar Pedido</h3>
+        <button onclick="closeModal('checkoutConfirmModal')" aria-label="Fechar" class="text-neutral-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <p class="text-xs text-neutral-300">Ao confirmar, abriremos o WhatsApp com o resumo do seu pedido.</p>
+      <div class="bg-black border border-neutral-800 rounded-lg p-3 space-y-1 text-xs">
+        <div class="flex justify-between text-neutral-400"><span>Subtotal</span><span id="confirmSubtotal" class="text-white">R$ 0,00</span></div>
+        <div class="flex justify-between text-neutral-400" id="confirmDiscountRow" style="display:none"><span>Desconto</span><span id="confirmDiscount" class="text-green-400">- R$ 0,00</span></div>
+        <div class="flex justify-between text-neutral-400"><span>Frete</span><span id="confirmShipping" class="text-white">A calcular</span></div>
+        <div class="flex justify-between text-base font-bold text-white border-t border-neutral-800 pt-1 mt-1"><span>Total</span><span id="confirmTotal" class="text-gold">R$ 0,00</span></div>
+      </div>
+      <div class="flex flex-col gap-2 pt-1">
+        <button onclick="confirmCheckoutAndSend()" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold text-xs uppercase tracking-wider py-3 rounded flex items-center justify-center gap-2 transition"><i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Sim, enviar pedido</button>
+        <button onclick="closeModal('checkoutConfirmModal')" class="w-full bg-transparent border border-neutral-700 text-neutral-300 hover:border-gold hover:text-gold font-semibold text-xs uppercase tracking-wider py-3 rounded flex items-center justify-center gap-2 transition"><i class="fa-solid fa-arrow-left text-[11px]" aria-hidden="true"></i> Voltar e revisar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PEDIDO ENVIADO COM SUCESSO -->
+  <div id="orderSuccessModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm" aria-hidden="true">
+    <div role="dialog" aria-modal="true" class="bg-darkcard border border-gold/60 rounded-lg max-w-md w-full p-8 text-center space-y-4">
+      <div class="w-20 h-20 mx-auto rounded-full bg-gold/20 border-2 border-gold flex items-center justify-center">
+        <i class="fa-solid fa-check text-gold text-4xl" aria-hidden="true"></i>
+      </div>
+      <h3 class="font-serif text-3xl text-gold">Pedido Enviado!</h3>
+      <p class="text-xs text-neutral-300 leading-relaxed">
+        Seu pedido foi registrado com sucesso. Abrimos o WhatsApp com o resumo — finalize o envio por lá para confirmar com a nossa equipe.
+      </p>
+      <div class="bg-black border border-neutral-800 rounded-lg p-3 text-left text-[11px] space-y-1">
+        <p class="text-neutral-400">Número do pedido: <strong id="successOrderNumber" class="text-gold font-mono">#0000</strong></p>
+        <p class="text-neutral-400">Status: <strong class="text-amber-400">Aguardando confirmação</strong></p>
+      </div>
+      <div class="flex flex-col gap-2 pt-2">
+        <button onclick="closeOrderSuccessAndGoToOrders()" class="w-full bg-gold text-black font-bold text-xs uppercase tracking-wider py-3 rounded hover:bg-goldhover transition">
+          <i class="fa-solid fa-box mr-1" aria-hidden="true"></i> Acompanhar meu pedido
+        </button>
+        <button onclick="closeModal('orderSuccessModal'); toggleCart(false);" class="w-full bg-transparent border border-neutral-700 text-neutral-300 hover:border-gold hover:text-gold font-semibold text-xs uppercase tracking-wider py-3 rounded transition">
+          Continuar navegando
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN ADMIN -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" aria-hidden="true">
+    <div role="dialog" aria-modal="true" class="bg-darkcard border border-gold/40 rounded-lg max-w-sm w-full p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 id="authModalTitle" class="font-serif text-2xl text-gold">Acesso Administrativo</h3>
+        <button onclick="closeLoginModal()" aria-label="Fechar" class="text-neutral-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div id="setupPasswordBox" class="hidden space-y-3">
+        <p class="text-xs text-neutral-300 bg-neutral-900 border border-gold/30 p-3 rounded"><i class="fa-solid fa-shield-halved text-gold mr-1" aria-hidden="true"></i> Primeiro acesso: crie seu usuário e senha.</p>
+        <form onsubmit="createInitialPassword(event)" class="space-y-3 text-xs">
+          <div><label for="setupUser" class="text-neutral-300 block mb-1">Usuário Admin *</label><input type="text" id="setupUser" required minlength="3" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+          <div><label for="setupPass" class="text-neutral-300 block mb-1">Nova Senha *</label><input type="password" id="setupPass" required minlength="4" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+          <div><label for="setupPassConfirm" class="text-neutral-300 block mb-1">Confirmar *</label><input type="password" id="setupPassConfirm" required minlength="4" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+          <p id="setupError" class="text-xs text-red-400 hidden" role="alert"></p>
+          <button type="submit" class="w-full bg-gold text-black font-bold text-xs uppercase py-2.5 rounded hover:bg-goldhover transition">Salvar e Entrar</button>
+        </form>
+      </div>
+      <div id="loginFormBox" class="space-y-3">
+        <p class="text-xs text-neutral-400">Entre para gerenciar o catálogo.</p>
+        <form onsubmit="submitLogin(event)" class="space-y-3 text-xs">
+          <div><label for="adminUser" class="text-neutral-300 block mb-1">Usuário</label><input type="text" id="adminUser" required class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+          <div><label for="adminPass" class="text-neutral-300 block mb-1">Senha</label><input type="password" id="adminPass" required class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+          <p id="loginError" class="text-xs text-red-400 hidden" role="alert">Usuário ou senha incorretos.</p>
+          <button type="submit" class="w-full bg-gold text-black font-bold text-xs uppercase py-2.5 rounded hover:bg-goldhover transition">Entrar</button>
+        </form>
+        <div class="pt-2 border-t border-neutral-800 flex justify-between items-center text-[11px]">
+          <button type="button" onclick="resetAdminCredentialsPrompt()" class="text-neutral-400 hover:text-gold underline">Redefinir senha</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALTERAR SENHA ADMIN -->
+  <div id="changePasswordModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" aria-hidden="true">
+    <div role="dialog" aria-modal="true" class="bg-darkcard border border-gold/40 rounded-lg max-w-sm w-full p-6 space-y-4">
+      <div class="flex justify-between items-center border-b border-neutral-800 pb-3">
+        <h3 class="font-serif text-2xl text-gold">Alterar Senha Admin</h3>
+        <button onclick="closePasswordModal()" aria-label="Fechar" class="text-neutral-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form onsubmit="updateAdminPassword(event)" class="space-y-3 text-xs">
+        <div><label for="newAdminUser" class="text-neutral-300 block mb-1">Usuário *</label><input type="text" id="newAdminUser" required minlength="3" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+        <div><label for="newAdminPass" class="text-neutral-300 block mb-1">Nova Senha *</label><input type="password" id="newAdminPass" required minlength="4" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+        <div><label for="newAdminPassConfirm" class="text-neutral-300 block mb-1">Confirmar *</label><input type="password" id="newAdminPassConfirm" required minlength="4" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+        <p id="changePassError" class="text-xs text-red-400 hidden" role="alert"></p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closePasswordModal()" class="px-4 py-2 rounded border border-neutral-700 text-neutral-300">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded bg-gold text-black font-bold uppercase">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AUTH CLIENTE -->
+  <div id="clientAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" aria-hidden="true">
+    <div role="dialog" aria-modal="true" class="bg-darkcard border border-gold/40 rounded-lg max-w-sm w-full p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-serif text-2xl text-gold">Área do Cliente</h3>
+        <button onclick="closeClientAuthModal()" aria-label="Fechar" class="text-neutral-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div id="clientLoginBox" class="space-y-3">
+        <p class="text-xs text-neutral-400">Acesse sua conta com usuário e senha.</p>
+        <form onsubmit="submitClientLogin(event)" class="space-y-3 text-xs">
+          <div><label for="clientLoginUser" class="text-neutral-300 block mb-1">Usuário</label><input type="text" id="clientLoginUser" required autocomplete="username" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+          <div>
+            <label for="clientLoginPass" class="text-neutral-300 block mb-1">Senha</label>
+            <div class="relative">
+              <input type="password" id="clientLoginPass" required autocomplete="current-password" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 pr-9 text-white" />
+              <button type="button" onclick="togglePasswordVisibility('clientLoginPass', this)" aria-label="Mostrar senha" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold">
+                <i class="fa-solid fa-eye text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <p id="clientLoginError" class="text-xs text-red-400 hidden" role="alert"></p>
+          <button type="submit" class="w-full bg-gold text-black font-bold text-xs uppercase py-2.5 rounded hover:bg-goldhover transition">Entrar</button>
+        </form>
+        <div class="pt-2 border-t border-neutral-800 text-center text-[11px]">
+          <span class="text-neutral-400">Ainda não tem conta?</span>
+          <button type="button" onclick="showClientSignup()" class="text-gold hover:underline font-semibold ml-1">Cadastre-se</button>
+        </div>
+      </div>
+      <div id="clientSignupBox" class="hidden space-y-3">
+        <p class="text-xs text-neutral-400">Crie sua conta com usuário e senha.</p>
+        <form onsubmit="submitClientSignup(event)" class="space-y-3 text-xs">
+          <div><label for="clientSignupUser" class="text-neutral-300 block mb-1">Usuário *</label><input type="text" id="clientSignupUser" required minlength="3" autocomplete="username" placeholder="ex: maria.silva" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+          <div><label for="clientSignupName" class="text-neutral-300 block mb-1">Nome completo (opcional)</label><input type="text" id="clientSignupName" autocomplete="name" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+          <div>
+            <label for="clientSignupPass" class="text-neutral-300 block mb-1">Senha *</label>
+            <div class="relative">
+              <input type="password" id="clientSignupPass" required minlength="4" autocomplete="new-password" oninput="updatePasswordStrength(this.value)" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 pr-9 text-white" />
+              <button type="button" onclick="togglePasswordVisibility('clientSignupPass', this)" aria-label="Mostrar senha" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold">
+                <i class="fa-solid fa-eye text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="mt-2 space-y-1">
+              <div class="strength-bar"><div id="passStrengthFill" class="strength-fill"></div></div>
+              <div class="flex justify-between items-center text-[10px]">
+                <span id="passStrengthLabel" class="text-neutral-400">Força da senha</span>
+                <span id="passStrengthHint" class="text-neutral-500">Mín. 4 caracteres</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label for="clientSignupPassConfirm" class="text-neutral-300 block mb-1">Confirmar senha *</label>
+            <div class="relative">
+              <input type="password" id="clientSignupPassConfirm" required minlength="4" autocomplete="new-password" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 pr-9 text-white" />
+              <button type="button" onclick="togglePasswordVisibility('clientSignupPassConfirm', this)" aria-label="Mostrar senha" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold">
+                <i class="fa-solid fa-eye text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <label class="flex items-start gap-2 text-[11px] text-neutral-300 cursor-pointer">
+            <input type="checkbox" id="clientSignupConsent" required class="accent-[#C49A6C] mt-0.5" />
+            <span>Li e aceito a <button type="button" onclick="openPrivacyModal()" class="text-gold underline">Política de Privacidade</button> (LGPD).</span>
+          </label>
+          <p id="clientSignupError" class="text-xs text-red-400 hidden" role="alert"></p>
+          <button type="submit" class="w-full bg-gold text-black font-bold text-xs uppercase py-2.5 rounded hover:bg-goldhover transition">Criar Conta</button>
+        </form>
+        <div class="pt-2 border-t border-neutral-800 text-center text-[11px]">
+          <span class="text-neutral-400">Já tem conta?</span>
+          <button type="button" onclick="showClientLogin()" class="text-gold hover:underline font-semibold ml-1">Faça login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALTERAR SENHA CLIENTE -->
+  <div id="clientChangePassModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" aria-hidden="true">
+    <div role="dialog" aria-modal="true" class="bg-darkcard border border-gold/40 rounded-lg max-w-sm w-full p-6 space-y-4">
+      <div class="flex justify-between items-center border-b border-neutral-800 pb-3">
+        <h3 class="font-serif text-2xl text-gold">Alterar Senha</h3>
+        <button onclick="closeClientChangePass()" aria-label="Fechar" class="text-neutral-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form onsubmit="updateClientPassword(event)" class="space-y-3 text-xs">
+        <div>
+          <label for="clientCurrentPass" class="text-neutral-300 block mb-1">Senha atual *</label>
+          <div class="relative">
+            <input type="password" id="clientCurrentPass" required class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 pr-9 text-white" />
+            <button type="button" onclick="togglePasswordVisibility('clientCurrentPass', this)" aria-label="Mostrar senha" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold">
+              <i class="fa-solid fa-eye text-xs" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div>
+          <label for="clientNewPass" class="text-neutral-300 block mb-1">Nova senha *</label>
+          <div class="relative">
+            <input type="password" id="clientNewPass" required minlength="4" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 pr-9 text-white" />
+            <button type="button" onclick="togglePasswordVisibility('clientNewPass', this)" aria-label="Mostrar senha" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold">
+              <i class="fa-solid fa-eye text-xs" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div>
+          <label for="clientNewPassConfirm" class="text-neutral-300 block mb-1">Confirmar *</label>
+          <div class="relative">
+            <input type="password" id="clientNewPassConfirm" required minlength="4" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 pr-9 text-white" />
+            <button type="button" onclick="togglePasswordVisibility('clientNewPassConfirm', this)" aria-label="Mostrar senha" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold">
+              <i class="fa-solid fa-eye text-xs" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <p id="clientChangePassError" class="text-xs text-red-400 hidden" role="alert"></p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeClientChangePass()" class="px-4 py-2 rounded border border-neutral-700 text-neutral-300">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded bg-gold text-black font-bold uppercase">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ENDEREÇO -->
+  <div id="addressModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto" aria-hidden="true">
+    <div role="dialog" aria-modal="true" class="bg-darkcard border border-gold/40 rounded-lg max-w-lg w-full p-6 space-y-4 my-8">
+      <div class="flex justify-between items-center border-b border-neutral-800 pb-3">
+        <h3 id="addressModalTitle" class="font-serif text-2xl text-gold">Cadastrar Endereço</h3>
+        <button onclick="closeAddressModal()" aria-label="Fechar" class="text-neutral-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form onsubmit="saveAddress(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="addressId" />
+        <div><label for="addrCep" class="text-neutral-300 block mb-1">CEP *</label><input type="text" id="addrCep" required maxlength="9" inputmode="numeric" placeholder="00000-000" oninput="maskCep(this)" onblur="lookupCep(this.value)" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /><p id="cepLookupStatus" class="text-[10px] text-neutral-400 mt-1"></p></div>
+        <div><label for="addrStreet" class="text-neutral-300 block mb-1">Rua *</label><input type="text" id="addrStreet" required class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label for="addrNumber" class="text-neutral-300 block mb-1">Número *</label><input type="text" id="addrNumber" required class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+          <div><label for="addrNeighborhood" class="text-neutral-300 block mb-1">Bairro *</label><input type="text" id="addrNeighborhood" required class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label for="addrCity" class="text-neutral-300 block mb-1">Cidade *</label><input type="text" id="addrCity" required class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+          <div><label for="addrState" class="text-neutral-300 block mb-1">UF *</label><input type="text" id="addrState" required maxlength="2" oninput="this.value=this.value.toUpperCase()" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+        </div>
+        <div><label for="addrComplement" class="text-neutral-300 block mb-1">Complemento</label><input type="text" id="addrComplement" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+        <div><label for="addrReference" class="text-neutral-300 block mb-1">Referência</label><input type="text" id="addrReference" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+        <label class="flex items-center gap-2 text-neutral-300 cursor-pointer"><input type="checkbox" id="addrDefault" class="accent-[#C49A6C]" /> Marcar como principal</label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddressModal()" class="px-4 py-2 rounded border border-neutral-700 text-neutral-300">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded bg-gold text-black font-bold uppercase">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRODUTO FORM -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto" aria-hidden="true">
+    <div role="dialog" aria-modal="true" class="bg-darkcard border border-gold/40 rounded-lg max-w-lg w-full p-6 space-y-4 my-8">
+      <div class="flex justify-between items-center border-b border-neutral-800 pb-3">
+        <h3 id="productModalTitle" class="font-serif text-2xl text-gold">Novo Produto</h3>
+        <button onclick="closeProductModal()" aria-label="Fechar" class="text-neutral-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form onsubmit="saveProduct(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="prodId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div><label for="prodCode" class="text-neutral-300 block mb-1">Código *</label><input type="text" id="prodCode" required class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+          <div><label for="prodCategory" class="text-neutral-300 block mb-1">Categoria *</label>
+            <select id="prodCategory" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white">
+              <option>Conjuntos</option><option>Lingerie Sexy</option><option>Camisolas e Robes</option>
+              <option>Body & Corselets</option><option>Fantasias</option><option>Plus Size</option><option>Acessórios</option>
+            </select>
+          </div>
+        </div>
+        <div><label for="prodName" class="text-neutral-300 block mb-1">Nome *</label><input type="text" id="prodName" required class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label for="prodPrice" class="text-neutral-300 block mb-1">Preço (R$) *</label><input type="text" id="prodPrice" required inputmode="decimal" placeholder="189,90" oninput="maskPrice(this)" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+          <div><label for="prodInstallments" class="text-neutral-300 block mb-1">Parcelas</label><input type="number" id="prodInstallments" value="3" min="1" max="12" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+        </div>
+        <div><label for="prodImage" class="text-neutral-300 block mb-1">URL da Imagem Principal *</label><input type="url" id="prodImage" required class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+        <div><label for="prodImages" class="text-neutral-300 block mb-1">Imagens Extras (uma por linha)</label><textarea id="prodImages" rows="2" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white"></textarea></div>
+        <div><label for="prodDescription" class="text-neutral-300 block mb-1">Descrição</label><textarea id="prodDescription" rows="2" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white"></textarea></div>
+        <div><label for="prodComposition" class="text-neutral-300 block mb-1">Composição</label><input type="text" id="prodComposition" placeholder="Ex: 90% Poliamida, 10% Elastano" class="w-full bg-darkbg border border-neutral-700 rounded px-3 py-2 text-white" /></div>
+        <div><span class="text-neutral-300 block mb-1">Estoque por Tamanho</span>
+          <div class="grid grid-cols-4 gap-2 bg-darkbg p-3 rounded border border-neutral-800">
+            <div><label for="stockP" class="text-[10px] text-neutral-400 block">P</label><input type="number" min="0" id="stockP" value="0" class="w-full bg-darkcard border border-neutral-700 rounded px-2 py-1 text-white" /></div>
+            <div><label for="stockM" class="text-[10px] text-neutral-400 block">M</label><input type="number" min="0" id="stockM" value="0" class="w-full bg-darkcard border border-neutral-700 rounded px-2 py-1 text-white" /></div>
+            <div><label for="stockG" class="text-[10px] text-neutral-400 block">G</label><input type="number" min="0" id="stockG" value="0" class="w-full bg-darkcard border border-neutral-700 rounded px-2 py-1 text-white" /></div>
+            <div><label for="stockGG" class="text-[10px] text-neutral-400 block">GG</label><input type="number" min="0" id="stockGG" value="0" class="w-full bg-darkcard border border-neutral-700 rounded px-2 py-1 text-white" /></div>
+            <div><label for="stock48" class="text-[10px] text-neutral-400 block">48</label><input type="number" min="0" id="stock48" value="0" class="w-full bg-darkcard border border-neutral-700 rounded px-2 py-1 text-white" /></div>
+            <div><label for="stock50" class="text-[10px] text-neutral-400 block">50</label><input type="number" min="0" id="stock50" value="0" class="w-full bg-darkcard border border-neutral-700 rounded px-2 py-1 text-white" /></div>
+            <div><label for="stock52" class="text-[10px] text-neutral-400 block">52</label><input type="number" min="0" id="stock52" value="0" class="w-full bg-darkcard border border-neutral-700 rounded px-2 py-1 text-white" /></div>
+            <div><label for="stockUN" class="text-[10px] text-neutral-400 block">Único</label><input type="number" min="0" id="stockUN" value="0" class="w-full bg-darkcard border border-neutral-700 rounded px-2 py-1 text-white" /></div>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded border border-neutral-700 text-neutral-300">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded bg-gold text-black font-bold uppercase">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TABELA DE TAMANHOS -->
+  <div id="sizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" aria-hidden="true">
+    <div role="dialog" aria-modal="true" class="bg-darkcard border border-gold/40 rounded-lg max-w-xl w-full p-6 space-y-4">
+      <div class="flex justify-between items-center border-b border-neutral-800 pb-3">
+        <h3 class="font-serif text-2xl text-gold"><i class="fa-solid fa-ruler-horizontal mr-2" aria-hidden="true"></i>Tabela de Medidas</h3>
+        <button onclick="closeSizeModal()" aria-label="Fechar" class="text-neutral-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <p class="text-xs text-neutral-400">Utilize uma fita métrica sem apertar o corpo:</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-center text-xs border border-neutral-800">
+          <thead class="bg-black text-gold uppercase">
+            <tr><th class="p-2.5 border border-neutral-800">Tam.</th><th class="p-2.5 border border-neutral-800">Manequim</th><th class="p-2.5 border border-neutral-800">Busto</th><th class="p-2.5 border border-neutral-800">Cintura</th><th class="p-2.5 border border-neutral-800">Quadril</th></tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-800 text-neutral-200">
+            <tr><td class="p-2 font-bold">P</td><td>38-40</td><td>82-86</td><td>64-68</td><td>90-94</td></tr>
+            <tr><td class="p-2 font-bold">M</td><td>42</td><td>88-92</td><td>70-74</td><td>96-100</td></tr>
+            <tr><td class="p-2 font-bold">G</td><td>44</td><td>94-98</td><td>76-80</td><td>102-106</td></tr>
+            <tr><td class="p-2 font-bold">GG</td><td>46</td><td>100-104</td><td>82-86</td><td>108-112</td></tr>
+            <tr><td class="p-2 font-bold">48</td><td>48</td><td>106-110</td><td>88-94</td><td>114-120</td></tr>
+            <tr><td class="p-2 font-bold">50</td><td>50</td><td>112-116</td><td>96-102</td><td>122-128</td></tr>
+            <tr><td class="p-2 font-bold">52</td><td>52</td><td>118-122</td><td>104-110</td><td>130-136</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACIDADE -->
+  <div id="privacyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto" aria-hidden="true">
+    <div role="dialog" aria-modal="true" class="bg-darkcard border border-gold/40 rounded-lg max-w-2xl w-full p-6 space-y-4 my-8">
+      <div class="flex justify-between items-center border-b border-neutral-800 pb-3">
+        <h3 class="font-serif text-2xl text-gold">Política de Privacidade</h3>
+        <button onclick="closePrivacyModal()" aria-label="Fechar" class="text-neutral-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div class="text-xs text-neutral-300 space-y-3 max-h-[60vh] overflow-y-auto pr-2">
+        <p><strong class="text-white">1. Dados coletados.</strong> Nome (opcional), usuário, senha (hash SHA-256), endereço completo e CEP.</p>
+        <p><strong class="text-white">2. Finalidade.</strong> Identificação, cálculo de frete e processamento do pedido via WhatsApp.</p>
+        <p><strong class="text-white">3. Armazenamento.</strong> Nesta versão, os dados ficam no seu navegador (localStorage, com fallback em memória se bloqueado).</p>
+        <p><strong class="text-white">4. Compartilhamento.</strong> Não compartilhamos com terceiros. CEP consultado via ViaCEP.</p>
+        <p><strong class="text-white">5. Seus direitos (LGPD).</strong> Acessar, corrigir, alterar senha ou excluir sua conta na Área do Cliente.</p>
+        <p><strong class="text-white">6. Contato.</strong> WhatsApp ou Instagram no rodapé.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETALHES DO PEDIDO -->
+  <div id="orderDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto" aria-hidden="true">
+    <div role="dialog" aria-modal="true" class="bg-darkcard border border-gold/40 rounded-lg max-w-lg w-full p-6 space-y-4 my-8">
+      <div class="flex justify-between items-center border-b border-neutral-800 pb-3">
+        <h3 id="orderDetailTitle" class="font-serif text-2xl text-gold">Pedido</h3>
+        <button onclick="closeOrderDetail()" aria-label="Fechar" class="text-neutral-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div id="orderDetailContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORE_CONFIG = {
+      whatsappNumber: "5531999999999",
+      whatsappDisplay: "+55 (31) 99999-9999",
+      instagramUser: "maniademulher",
+      freeShippingThreshold: 299.00,
+      pageSize: 12,
+      coupons: {
+        "BEMVINDA10": { type: "percent", value: 10, minSubtotal: 100 },
+        "FRETE20": { type: "fixed", value: 20, minSubtotal: 150 }
+      }
+    };
+
+    const memoryStorage = { clients: [], clientId: null, adminLogged: false, adminCreds: null };
+
+    function safeSetItem(storage, key, value) {
+      try {
+        storage.setItem(key, value);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function safeGetItem(storage, key) {
+      try {
+        return storage.getItem(key);
+      } catch {
+        return null;
+      }
+    }
+
+    function safeRemoveItem(storage, key) {
+      try {
+        storage.removeItem(key);
+      } catch {}
+    }
+
+    function safeJsonParse(key, fallback) {
+      try {
+        const raw = safeGetItem(localStorage, key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    // ============ SENHA: MOSTRAR/OCULTAR & FORÇA ============
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const isPass = input.type === "password";
+      input.type = isPass ? "text" : "password";
+      btn.setAttribute("aria-label", isPass ? "Ocultar senha" : "Mostrar senha");
+      const icon = btn.querySelector("i");
+      if (icon) icon.className = isPass ? "fa-solid fa-eye-slash text-xs" : "fa-solid fa-eye text-xs";
+    }
+
+    function updatePasswordStrength(pass) {
+      const fill = document.getElementById("passStrengthFill");
+      const label = document.getElementById("passStrengthLabel");
+      const hint = document.getElementById("passStrengthHint");
+      if (!fill || !label || !hint) return;
+
+      if (!pass) {
+        fill.style.width = "0%";
+        fill.style.backgroundColor = "transparent";
+        label.textContent = "Força da senha";
+        label.className = "text-neutral-400";
+        hint.textContent = "Mín. 4 caracteres";
+        return;
+      }
+
+      let score = 0;
+      if (pass.length >= 4) score++;
+      if (pass.length >= 8) score++;
+      if (/[A-Z]/.test(pass) && /[a-z]/.test(pass)) score++;
+      if (/\d/.test(pass)) score++;
+      if (/[^A-Za-z0-9]/.test(pass)) score++;
+
+      if (pass.length < 4 || score <= 1) {
+        fill.style.width = "25%";
+        fill.style.backgroundColor = "#ef4444";
+        label.textContent = "Fraca";
+        label.className = "text-red-400 font-semibold";
+        hint.textContent = "Use 8+ chars, números e maiúsculas";
+      } else if (score <= 3) {
+        fill.style.width = "60%";
+        fill.style.backgroundColor = "#f59e0b";
+        label.textContent = "Média";
+        label.className = "text-amber-400 font-semibold";
+        hint.textContent = "Adicione símbolo ou maiúscula";
+      } else {
+        fill.style.width = "100%";
+        fill.style.backgroundColor = "#22c55e";
+        label.textContent = "Forte";
+        label.className = "text-green-400 font-semibold";
+        hint.textContent = "Ótima senha!";
+      }
+    }
+
+    // ============ TOASTS ============
+    function showToast(message, type = "info", duration = 3200) {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => { toast.classList.add("leaving"); setTimeout(() => toast.remove(), 250); }, duration);
+    }
+
+    // ============ MODAIS ============
+    const openModals = [];
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+      el.setAttribute("aria-hidden", "false");
+      if (!openModals.includes(id)) openModals.push(id);
+      const focusable = el.querySelector('input:not([type="hidden"]), button:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (focusable) setTimeout(() => focusable.focus(), 50);
+      el._trap = (e) => {
+        if (e.key !== "Tab") return;
+        const nodes = el.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        if (!nodes.length) return;
+        const first = nodes[0], last = nodes[nodes.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      };
+      el.addEventListener("keydown", el._trap);
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+      el.setAttribute("aria-hidden", "true");
+      if (el._trap) el.removeEventListener("keydown", el._trap);
+      const idx = openModals.indexOf(id);
+      if (idx > -1) openModals.splice(idx, 1);
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && openModals.length) closeModal(openModals[openModals.length - 1]);
+    });
+
+    // ============ CONFETES ============
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#C49A6C", "#b08657", "#f5d08a", "#ffffff", "#d4af37"];
+      const pieces = [];
+      for (let i = 0; i < 160; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height,
+          w: 6 + Math.random() * 6,
+          h: 8 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 2 + Math.random() * 3,
+          vx: -1.5 + Math.random() * 3,
+          rot: Math.random() * Math.PI,
+          vrot: -0.1 + Math.random() * 0.2,
+          life: 0
+        });
+      }
+      const start = performance.now();
+      const duration = 3200;
+      function frame(now) {
+        const elapsed = now - start;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          p.vy += 0.03;
+          p.life++;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (elapsed < duration) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // ============ TEMA ============
+    function applyTheme() {
+      const theme = safeGetItem(localStorage, "mdm_theme") || "dark";
+      if (theme === "light") {
+        document.body.classList.add("light");
+        document.getElementById("themeIcon").className = "fa-solid fa-sun";
+      } else {
+        document.body.classList.remove("light");
+        document.getElementById("themeIcon").className = "fa-solid fa-moon";
+      }
+    }
+    function toggleTheme() {
+      const current = safeGetItem(localStorage, "mdm_theme") || "dark";
+      const next = current === "dark" ? "light" : "dark";
+      safeSetItem(localStorage, "mdm_theme", next);
+      applyTheme();
+      showToast(`Tema ${next === "light" ? "claro" : "escuro"} ativado`, "info");
+    }
+
+    // ============ COUNTDOWN ============
+    function startCountdown() {
+      const el = document.getElementById("countdown");
+      let remaining = 24 * 60 * 60 - 1;
+      setInterval(() => {
+        remaining = remaining > 0 ? remaining - 1 : 24 * 60 * 60;
+        const h = String(Math.floor(remaining / 3600)).padStart(2, "0");
+        const m = String(Math.floor((remaining % 3600) / 60)).padStart(2, "0");
+        const s = String(remaining % 60).padStart(2, "0");
+        el.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    }
+
+    // ============ SCROLL ============
+    function updateScrollUI() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("scrollProgress").style.width = pct + "%";
+      const btn = document.getElementById("backToTop");
+      if (scrollTop > 400) btn.classList.add("visible"); else btn.classList.remove("visible");
+    }
+
+    // ============ INTERSECTION OBSERVER ============
+    function observeReveals() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal:not(.visible)").forEach(el => observer.observe(el));
+    }
+
+    // ============ INIT ============
+    document.addEventListener("DOMContentLoaded", () => {
+      applyTheme();
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Olá! Vim pelo catálogo Mania de Mulher e gostaria de tirar uma dúvida.")}`;
+      const igUrl = `https://instagram.com/${STORE_CONFIG.instagramUser}`;
+      ["topWhatsLink", "footerWhatsLink", "floatWhatsLink"].forEach(id => document.getElementById(id).href = waUrl);
+      ["topInstaLink", "footerInstaLink", "floatInstaLink"].forEach(id => document.getElementById(id).href = igUrl);
+      document.getElementById("displayPhone").textContent = STORE_CONFIG.whatsappDisplay;
+      document.getElementById("displayInsta").textContent = `@${STORE_CONFIG.instagramUser}`;
+      ["cartDrawer","favoritesDrawer","loginModal","changePasswordModal","productModal","sizeModal","clientAuthModal","clientChangePassModal","addressModal","privacyModal","productDetailModal","checkoutConfirmModal","orderSuccessModal","orderDetailModal"].forEach(id => {
+        document.getElementById(id)?.setAttribute("aria-hidden", "true");
+      });
+      startCountdown();
+      renderProducts();
+      updateCartUI();
+      updateFavoritesUI();
+      if (isAdminLogged()) enableAdminUI();
+      if (isClientLogged()) enableClientUI();
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      observeReveals();
+    });
+
+    // ============ DADOS ============
+    const defaultProducts = [
+      { id: 1, code: "04050-DELUXE", name: "Body em Tule e Renda com Cinta-Liga", category: "Body & Corselets", price: 279.90, installments: 3, image: "https://images.unsplash.com/photo-1616530940355-351fabd9524b?auto=format&fit=crop&w=600&q=80", images: [], description: "Body sensual em tule e renda com cinta-liga removível.", composition: "90% Poliamida, 10% Elastano", stock: { P: 3, M: 5, G: 2, GG: 1, "48": 0, "50": 0, "52": 0, UN: 0 }, createdAt: Date.now() - 86400000 * 2 },
+      { id: 2, code: "04037-NOIR", name: "Camisola Sensual em Cetim e Renda", category: "Camisolas e Robes", price: 249.90, installments: 3, image: "https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=600&q=80", images: [], description: "Camisola longa em cetim com detalhes em renda.", composition: "95% Poliéster, 5% Elastano", stock: { P: 4, M: 6, G: 4, GG: 2, "48": 2, "50": 1, "52": 0, UN: 0 }, createdAt: Date.now() - 86400000 * 5 },
+      { id: 3, code: "04024-ROUGE", name: "Conjunto Cropped Rendado com Fio", category: "Conjuntos", price: 189.90, installments: 3, image: "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=600&q=80", images: [], description: "Conjunto cropped com detalhes rendados e fio dental.", composition: "85% Poliamida, 15% Elastano", stock: { P: 2, M: 3, G: 0, GG: 2, "48": 3, "50": 2, "52": 1, UN: 0 }, createdAt: Date.now() - 86400000 * 10 },
+      { id: 4, code: "00086-GOLD", name: "Choker Sensual em Rolotê com Argola", category: "Acessórios", price: 59.90, installments: 2, image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80", images: [], description: "Choker em rolotê com argola dourada.", composition: "Rolotê e metal dourado", stock: { P: 0, M: 0, G: 0, GG: 0, "48": 0, "50": 0, "52": 0, UN: 10 }, createdAt: Date.now() - 86400000 * 15 }
+    ];
+
+    let products = safeJsonParse("mdm_produtos", defaultProducts);
+    let cart = safeJsonParse("mdm_sacola", []);
+    let clients = safeJsonParse("mdm_clientes", []);
+    if (!Array.isArray(clients)) clients = [];
+    memoryStorage.clients = clients.slice();
+    let favorites = safeJsonParse("mdm_favoritos", []);
+    let orders = safeJsonParse("mdm_pedidos", []);
+    if (!Array.isArray(orders)) orders = [];
+    let appliedCoupon = null;
+    let selectedCategory = "Todos";
+    let selectedSizeFilter = "Todos";
+    let shippingCost = null;
+    let currentPage = 1;
+    let currentDetailProductId = null;
+    let lastOrderId = null;
+
+    function saveToStorage() { safeSetItem(localStorage, "mdm_produtos", JSON.stringify(products)); }
+    function saveCart() { safeSetItem(localStorage, "mdm_sacola", JSON.stringify(cart)); }
+    function saveFavorites() { safeSetItem(localStorage, "mdm_favoritos", JSON.stringify(favorites)); }
+    function saveClients() {
+      const serialized = JSON.stringify(clients);
+      const ok = safeSetItem(localStorage, "mdm_clientes", serialized);
+      memoryStorage.clients = clients.slice();
+      if (!ok) {
+        showToast("Aviso: navegador bloqueou disco; conta mantida só nesta sessão.", "info");
+      }
+    }
+    function saveOrders() { safeSetItem(localStorage, "mdm_pedidos", JSON.stringify(orders)); }
+    function formatBRL(val) { return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+    function formatDate(iso) {
+      const d = new Date(iso);
+      return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+    function formatShortDate(iso) {
+      const d = new Date(iso);
+      return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+    }
+
+    async function hashPassword(text) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const encoder = new TextEncoder();
+          const data = encoder.encode(text);
+          const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+          return Array.from(new Uint8Array(hashBuffer))
+            .map(b => b.toString(16).padStart(2, "0"))
+            .join("");
+        }
+      } catch (e) {
+        console.warn("crypto.subtle indisponível, usando fallback.", e);
+      }
+      let hash = 5381;
+      for (let i = 0; i < text.length; i++) {
+        hash = ((hash << 5) + hash) ^ text.charCodeAt(i);
+      }
+      return "fb_" + (hash >>> 0).toString(16) + "_" + text.length;
+    }
+
+    function maskPrice(input) {
+      let v = input.value.replace(/\D/g, "");
+      if (!v) { input.value = ""; return; }
+      const num = parseInt(v, 10) / 100;
+      input.value = num.toFixed(2).replace(".", ",");
+    }
+    function maskCep(input) {
+      let v = input.value.replace(/\D/g, "").slice(0, 8);
+      if (v.length > 5) v = v.slice(0, 5) + "-" + v.slice(5);
+      input.value = v;
+    }
+
+    // ============ ADMIN (CORRIGIDO) ============
+    function getAdminCreds() {
+      try {
+        const raw = safeGetItem(localStorage, "mdm_admin_creds");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.user && parsed.passHash) {
+            memoryStorage.adminCreds = parsed;
+            return parsed;
+          }
+        }
+      } catch {}
+      return memoryStorage.adminCreds;
+    }
+    function isAdminLogged() {
+      return safeGetItem(sessionStorage, "mdm_admin_logged") === "true" || !!memoryStorage.adminLogged;
+    }
+    function handleAdminClick() {
+      if (isAdminLogged()) {
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      const creds = getAdminCreds();
+      document.getElementById("loginError").classList.add("hidden");
+      document.getElementById("setupError").classList.add("hidden");
+      if (!creds) {
+        document.getElementById("authModalTitle").textContent = "Criar Senha de Admin";
+        document.getElementById("setupPasswordBox").classList.remove("hidden");
+        document.getElementById("loginFormBox").classList.add("hidden");
+        document.getElementById("setupUser").value = "";
+        document.getElementById("setupPass").value = "";
+        document.getElementById("setupPassConfirm").value = "";
+      } else {
+        document.getElementById("authModalTitle").textContent = "Acesso Administrativo";
+        document.getElementById("setupPasswordBox").classList.add("hidden");
+        document.getElementById("loginFormBox").classList.remove("hidden");
+        document.getElementById("adminUser").value = creds.user || "";
+        document.getElementById("adminPass").value = "";
+      }
+      openModal("loginModal");
+    }
+    function closeLoginModal() { closeModal("loginModal"); }
+    async function createInitialPassword(e) {
+      e.preventDefault();
+      const user = document.getElementById("setupUser").value.trim();
+      const pass = document.getElementById("setupPass").value;
+      const confirmPass = document.getElementById("setupPassConfirm").value;
+      const errEl = document.getElementById("setupError");
+      errEl.classList.add("hidden");
+
+      if (user.length < 3) {
+        errEl.textContent = "O usuário deve ter pelo menos 3 caracteres.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (pass.length < 4) {
+        errEl.textContent = "A senha deve ter pelo menos 4 caracteres.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (pass !== confirmPass) {
+        errEl.textContent = "As senhas não coincidem.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        const passHash = await hashPassword(pass);
+        const credsObj = { user, passHash };
+        memoryStorage.adminCreds = credsObj;
+        const saved = safeSetItem(localStorage, "mdm_admin_creds", JSON.stringify(credsObj));
+        memoryStorage.adminLogged = true;
+        safeSetItem(sessionStorage, "mdm_admin_logged", "true");
+        closeLoginModal();
+        enableAdminUI();
+        showToast(saved ? "Administrador criado e logado!" : "Admin logado nesta sessão (disco bloqueado).", "success");
+      } catch (err) {
+        console.error(err);
+        errEl.textContent = "Não foi possível salvar a senha neste navegador.";
+        errEl.classList.remove("hidden");
+      }
+    }
+    async function submitLogin(e) {
+      e.preventDefault();
+      const creds = getAdminCreds();
+      const user = document.getElementById("adminUser").value.trim();
+      const pass = document.getElementById("adminPass").value;
+      const errEl = document.getElementById("loginError");
+      errEl.classList.add("hidden");
+
+      if (!creds) {
+        errEl.textContent = "Nenhuma conta admin cadastrada. Clique em Redefinir senha.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const inputHash = await hashPassword(pass);
+      if (user.toLowerCase() === String(creds.user).toLowerCase() && inputHash === creds.passHash) {
+        memoryStorage.adminLogged = true;
+        safeSetItem(sessionStorage, "mdm_admin_logged", "true");
+        closeLoginModal();
+        enableAdminUI();
+        showToast("Admin logado!", "success");
+      } else {
+        errEl.textContent = "Usuário ou senha incorretos.";
+        errEl.classList.remove("hidden");
+      }
+    }
+    function resetAdminCredentialsPrompt() {
+      if (!confirm("Deseja apagar a senha atual?")) return;
+      memoryStorage.adminCreds = null;
+      memoryStorage.adminLogged = false;
+      safeRemoveItem(localStorage, "mdm_admin_creds");
+      safeRemoveItem(sessionStorage, "mdm_admin_logged");
+      closeLoginModal();
+      handleAdminClick();
+    }
+    function openPasswordModal() {
+      const creds = getAdminCreds();
+      document.getElementById("newAdminUser").value = creds ? creds.user : "admin";
+      document.getElementById("newAdminPass").value = "";
+      document.getElementById("newAdminPassConfirm").value = "";
+      document.getElementById("changePassError").classList.add("hidden");
+      openModal("changePasswordModal");
+    }
+    function closePasswordModal() { closeModal("changePasswordModal"); }
+    async function updateAdminPassword(e) {
+      e.preventDefault();
+      const user = document.getElementById("newAdminUser").value.trim();
+      const pass = document.getElementById("newAdminPass").value;
+      const confirmPass = document.getElementById("newAdminPassConfirm").value;
+      const errEl = document.getElementById("changePassError");
+      errEl.classList.add("hidden");
+      if (user.length < 3) {
+        errEl.textContent = "O usuário deve ter pelo menos 3 caracteres.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (pass.length < 4) {
+        errEl.textContent = "A senha deve ter pelo menos 4 caracteres.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (pass !== confirmPass) {
+        errEl.textContent = "As senhas não coincidem.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      const passHash = await hashPassword(pass);
+      const credsObj = { user, passHash };
+      memoryStorage.adminCreds = credsObj;
+      safeSetItem(localStorage, "mdm_admin_creds", JSON.stringify(credsObj));
+      closePasswordModal();
+      showToast("Senha atualizada!", "success");
+    }
+    function enableAdminUI() {
+      document.getElementById("adminPanel").classList.remove("hidden");
+      document.getElementById("adminBtnText").textContent = "Painel Admin";
+      renderAdminTable();
+      renderAdminOrders();
+    }
+    function logoutAdmin() {
+      memoryStorage.adminLogged = false;
+      safeRemoveItem(sessionStorage, "mdm_admin_logged");
+      document.getElementById("adminPanel").classList.add("hidden");
+      document.getElementById("adminBtnText").textContent = "Área Admin";
+      showToast("Sessão admin encerrada.", "info");
+    }
+
+    // ============ CLIENTE ============
+    function getClientLogged() {
+      const id = safeGetItem(sessionStorage, "mdm_client_id") || memoryStorage.clientId;
+      if (!id) return null;
+      const pool = clients.length ? clients : memoryStorage.clients;
+      return pool.find(c => c && c.id === id) || null;
+    }
+    function isClientLogged() { return !!getClientLogged(); }
+    function handleClientClick() {
+      if (isClientLogged()) {
+        document.getElementById("clientPanel").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      showClientLogin();
+      openModal("clientAuthModal");
+    }
+    function closeClientAuthModal() { closeModal("clientAuthModal"); }
+    function showClientLogin() {
+      document.getElementById("clientLoginBox").classList.remove("hidden");
+      document.getElementById("clientSignupBox").classList.add("hidden");
+      document.getElementById("clientLoginError").classList.add("hidden");
+      document.getElementById("clientLoginPass").value = "";
+    }
+    function showClientSignup() {
+      document.getElementById("clientLoginBox").classList.add("hidden");
+      document.getElementById("clientSignupBox").classList.remove("hidden");
+      document.getElementById("clientSignupError").classList.add("hidden");
+      const userInput = document.getElementById("clientSignupUser");
+      userInput.value = "";
+      document.getElementById("clientSignupName").value = "";
+      document.getElementById("clientSignupPass").value = "";
+      document.getElementById("clientSignupPassConfirm").value = "";
+      document.getElementById("clientSignupConsent").checked = false;
+      updatePasswordStrength("");
+      setTimeout(() => userInput.focus(), 50);
+    }
+    async function submitClientSignup(e) {
+      e.preventDefault();
+      if (!Array.isArray(clients)) clients = [];
+
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const rawUser = document.getElementById("clientSignupUser").value.trim();
+      const rawName = document.getElementById("clientSignupName").value.trim();
+      const pass = document.getElementById("clientSignupPass").value;
+      const confirmPass = document.getElementById("clientSignupPassConfirm").value;
+      const consent = document.getElementById("clientSignupConsent").checked;
+      const errEl = document.getElementById("clientSignupError");
+      errEl.classList.add("hidden");
+
+      if (rawUser.length < 3) {
+        errEl.textContent = "Informe um nome de usuário com pelo menos 3 caracteres.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (/\s/.test(rawUser)) {
+        errEl.textContent = "O nome de usuário não pode conter espaços.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (pass.length < 4) {
+        errEl.textContent = "A senha deve ter pelo menos 4 caracteres.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (pass !== confirmPass) {
+        errEl.textContent = "As senhas não coincidem.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (!consent) {
+        errEl.textContent = "Aceite a Política de Privacidade.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (clients.some(c => c && typeof c.user === "string" && c.user.toLowerCase() === rawUser.toLowerCase())) {
+        errEl.textContent = "Esse nome de usuário já está em uso.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const passHash = await hashPassword(pass);
+        const newClient = {
+          id: "c_" + Date.now(),
+          name: rawName || rawUser,
+          user: rawUser,
+          passHash,
+          addresses: [],
+          consentAt: new Date().toISOString(),
+          createdAt: new Date().toISOString()
+        };
+        clients.push(newClient);
+        saveClients();
+        memoryStorage.clientId = newClient.id;
+        safeSetItem(sessionStorage, "mdm_client_id", newClient.id);
+        closeClientAuthModal();
+        enableClientUI();
+        showToast(`Conta criada para @${rawUser}!`, "success");
+      } catch (err) {
+        console.error(err);
+        errEl.textContent = "Erro ao criar conta: " + (err && err.message ? err.message : "tente novamente.");
+        errEl.classList.remove("hidden");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+    async function submitClientLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById("clientLoginUser").value.trim();
+      const pass = document.getElementById("clientLoginPass").value;
+      const errEl = document.getElementById("clientLoginError");
+      errEl.classList.add("hidden");
+      const pool = clients.length ? clients : memoryStorage.clients;
+      const client = pool.find(c => c && typeof c.user === "string" && c.user.toLowerCase() === user.toLowerCase());
+      if (!client) { errEl.textContent = "Usuário ou senha incorretos."; errEl.classList.remove("hidden"); return; }
+      const inputHash = await hashPassword(pass);
+      if (inputHash !== client.passHash) { errEl.textContent = "Usuário ou senha incorretos."; errEl.classList.remove("hidden"); return; }
+      memoryStorage.clientId = client.id;
+      safeSetItem(sessionStorage, "mdm_client_id", client.id);
+      closeClientAuthModal();
+      enableClientUI();
+      showToast("Login realizado!", "success");
+    }
+    function logoutClient() {
+      memoryStorage.clientId = null;
+      safeRemoveItem(sessionStorage, "mdm_client_id");
+      document.getElementById("clientPanel").classList.add("hidden");
+      document.getElementById("clientBtnText").textContent = "Área do Cliente";
+      showToast("Você saiu da sua conta.", "info");
+    }
+    function enableClientUI() {
+      const c = getClientLogged();
+      if (!c) return;
+      document.getElementById("clientPanel").classList.remove("hidden");
+      document.getElementById("clientBtnText").textContent = "Minha Conta";
+      document.getElementById("clientWelcome").textContent = `Bem-vinda, ${c.name}!`;
+      renderAddresses();
+      renderClientOrders();
+      showClientTab("addresses");
+    }
+    function deleteClientAccount() {
+      const c = getClientLogged();
+      if (!c) return;
+      if (!confirm("Excluir sua conta e todos os dados?")) return;
+      clients = clients.filter(x => x.id !== c.id);
+      saveClients();
+      memoryStorage.clientId = null;
+      safeRemoveItem(sessionStorage, "mdm_client_id");
+      document.getElementById("clientPanel").classList.add("hidden");
+      document.getElementById("clientBtnText").textContent = "Área do Cliente";
+      showToast("Conta excluída.", "success");
+    }
+    function openChangeClientPassword() {
+      document.getElementById("clientCurrentPass").value = "";
+      document.getElementById("clientNewPass").value = "";
+      document.getElementById("clientNewPassConfirm").value = "";
+      document.getElementById("clientChangePassError").classList.add("hidden");
+      openModal("clientChangePassModal");
+    }
+    function closeClientChangePass() { closeModal("clientChangePassModal"); }
+    async function updateClientPassword(e) {
+      e.preventDefault();
+      const c = getClientLogged();
+      if (!c) return;
+      const current = document.getElementById("clientCurrentPass").value;
+      const newPass = document.getElementById("clientNewPass").value;
+      const confirmPass = document.getElementById("clientNewPassConfirm").value;
+      const errEl = document.getElementById("clientChangePassError");
+      errEl.classList.add("hidden");
+      const currentHash = await hashPassword(current);
+      if (currentHash !== c.passHash) { errEl.textContent = "Senha atual incorreta."; errEl.classList.remove("hidden"); return; }
+      if (newPass.length < 4) { errEl.textContent = "A nova senha deve ter pelo menos 4 caracteres."; errEl.classList.remove("hidden"); return; }
+      if (newPass !== confirmPass) { errEl.textContent = "As novas senhas não coincidem."; errEl.classList.remove("hidden"); return; }
+      c.passHash = await hashPassword(newPass);
+      saveClients();
+      closeClientChangePass();
+      showToast("Senha atualizada!", "success");
+    }
+
+    // ============ TABS CLIENTE ============
+    function showClientTab(tab) {
+      const tabAddr = document.getElementById("tabAddresses");
+      const tabOrd = document.getElementById("tabOrders");
+      const contentAddr = document.getElementById("clientTabAddresses");
+      const contentOrd = document.getElementById("clientTabOrders");
+      if (tab === "addresses") {
+        tabAddr.className = "px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 border-gold text-gold";
+        tabOrd.className = "px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-neutral-400 hover:text-gold";
+        contentAddr.classList.remove("hidden");
+        contentOrd.classList.add("hidden");
+        renderAddresses();
+      } else {
+        tabOrd.className = "px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 border-gold text-gold";
+        tabAddr.className = "px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-neutral-400 hover:text-gold";
+        contentOrd.classList.remove("hidden");
+        contentAddr.classList.add("hidden");
+        renderClientOrders();
+      }
+    }
+
+    // ============ ENDEREÇOS ============
+    async function lookupCep(cep) {
+      const clean = cep.replace(/\D/g, "");
+      const status = document.getElementById("cepLookupStatus");
+      if (clean.length !== 8) { status.textContent = ""; return; }
+      status.textContent = "Buscando...";
+      try {
+        const res = await fetch(`https://viacep.com.br/ws/${clean}/json/`);
+        const data = await res.json();
+        if (data.erro) { status.textContent = "CEP não encontrado."; return; }
+        document.getElementById("addrStreet").value = data.logradouro || "";
+        document.getElementById("addrNeighborhood").value = data.bairro || "";
+        document.getElementById("addrCity").value = data.localidade || "";
+        document.getElementById("addrState").value = data.uf || "";
+        status.textContent = "Preenchido automaticamente.";
+        document.getElementById("addrNumber").focus();
+      } catch { status.textContent = "Preencha manualmente."; }
+    }
+    function openAddressForm(id = null) {
+      const c = getClientLogged();
+      if (!c) { openModal("clientAuthModal"); showClientLogin(); return; }
+      document.getElementById("cepLookupStatus").textContent = "";
+      if (id) {
+        const addr = c.addresses.find(a => a.id === id);
+        if (!addr) return;
+        document.getElementById("addressModalTitle").textContent = "Editar Endereço";
+        document.getElementById("addressId").value = addr.id;
+        document.getElementById("addrCep").value = addr.cep;
+        document.getElementById("addrStreet").value = addr.street;
+        document.getElementById("addrNumber").value = addr.number;
+        document.getElementById("addrNeighborhood").value = addr.neighborhood;
+        document.getElementById("addrCity").value = addr.city;
+        document.getElementById("addrState").value = addr.state;
+        document.getElementById("addrComplement").value = addr.complement || "";
+        document.getElementById("addrReference").value = addr.reference || "";
+        document.getElementById("addrDefault").checked = !!addr.isDefault;
+      } else {
+        document.getElementById("addressModalTitle").textContent = "Cadastrar Endereço";
+        document.getElementById("addressId").value = "";
+        ["addrCep","addrStreet","addrNumber","addrNeighborhood","addrCity","addrState","addrComplement","addrReference"].forEach(k => document.getElementById(k).value = "");
+        document.getElementById("addrDefault").checked = false;
+      }
+      openModal("addressModal");
+    }
+    function closeAddressModal() { closeModal("addressModal"); }
+    function saveAddress(e) {
+      e.preventDefault();
+      const c = getClientLogged();
+      if (!c) return;
+      const id = document.getElementById("addressId").value;
+      const cepClean = document.getElementById("addrCep").value.replace(/\D/g, "");
+      if (cepClean.length !== 8) { showToast("CEP inválido.", "error"); return; }
+      const addr = {
+        id: id || "a_" + Date.now(),
+        cep: document.getElementById("addrCep").value.trim(),
+        street: document.getElementById("addrStreet").value.trim(),
+        number: document.getElementById("addrNumber").value.trim(),
+        neighborhood: document.getElementById("addrNeighborhood").value.trim(),
+        city: document.getElementById("addrCity").value.trim(),
+        state: document.getElementById("addrState").value.trim().toUpperCase(),
+        complement: document.getElementById("addrComplement").value.trim(),
+        reference: document.getElementById("addrReference").value.trim(),
+        isDefault: document.getElementById("addrDefault").checked
+      };
+      if (addr.isDefault) c.addresses.forEach(a => a.isDefault = false);
+      if (id) { const idx = c.addresses.findIndex(a => a.id === id); if (idx > -1) c.addresses[idx] = addr; }
+      else { if (c.addresses.length === 0) addr.isDefault = true; c.addresses.push(addr); }
+      saveClients();
+      closeAddressModal();
+      renderAddresses();
+      showToast("Endereço salvo!", "success");
+    }
+    function deleteAddress(id) {
+      const c = getClientLogged();
+      if (!c) return;
+      if (!confirm("Excluir endereço?")) return;
+      c.addresses = c.addresses.filter(a => a.id !== id);
+      if (c.addresses.length > 0 && !c.addresses.some(a => a.isDefault)) c.addresses[0].isDefault = true;
+      saveClients();
+      renderAddresses();
+      showToast("Endereço excluído.", "info");
+    }
+    function setDefaultAddress(id) {
+      const c = getClientLogged();
+      if (!c) return;
+      c.addresses.forEach(a => a.isDefault = (a.id === id));
+      saveClients();
+      renderAddresses();
+      showToast("Endereço principal atualizado.", "success");
+    }
+    function renderAddresses() {
+      const c = getClientLogged();
+      const container = document.getElementById("addressList");
+      const emptyBox = document.getElementById("noAddressBox");
+      if (!c || c.addresses.length === 0) { container.innerHTML = ""; emptyBox.classList.remove("hidden"); return; }
+      emptyBox.classList.add("hidden");
+      container.innerHTML = c.addresses.map(a => `
+        <div class="bg-darkcard border ${a.isDefault ? "border-gold" : "border-neutral-800"} rounded-lg p-4">
+          <div class="flex justify-between items-start gap-3">
+            <div class="text-xs space-y-1 flex-1">
+              ${a.isDefault ? '<span class="inline-block bg-gold text-black text-[9px] font-bold uppercase px-2 py-0.5 rounded mb-1">Principal</span>' : ""}
+              <p class="text-white font-semibold">${a.street}, ${a.number}${a.complement ? " - " + a.complement : ""}</p>
+              <p class="text-neutral-300">${a.neighborhood} — ${a.city}/${a.state}</p>
+              <p class="text-neutral-400">CEP: ${a.cep}</p>
+              ${a.reference ? `<p class="text-neutral-400 text-[11px]">Ref.: ${a.reference}</p>` : ""}
+            </div>
+            <div class="flex flex-col gap-1.5 text-[11px] whitespace-nowrap">
+              ${!a.isDefault ? `<button onclick="setDefaultAddress('${a.id}')" class="text-gold hover:underline">Tornar principal</button>` : ""}
+              <button onclick="openAddressForm('${a.id}')" class="text-neutral-300 hover:text-gold hover:underline"><i class="fa-solid fa-pen mr-1" aria-hidden="true"></i>Editar</button>
+              <button onclick="deleteAddress('${a.id}')" class="text-red-400 hover:underline"><i class="fa-solid fa-trash mr-1" aria-hidden="true"></i>Excluir</button>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+    function useClientAddress() {
+      const c = getClientLogged();
+      if (!c) { showToast("Faça login.", "error"); openModal("clientAuthModal"); showClientLogin(); return; }
+      const defaultAddr = c.addresses.find(a => a.isDefault) || c.addresses[0];
+      if (!defaultAddr) { showToast("Sem endereço cadastrado.", "error"); return; }
+      document.getElementById("cepInput").value = defaultAddr.cep;
+      calculateShipping();
+    }
+
+    // ============ PEDIDOS (RASTREAMENTO) ============
+    const ORDER_STATUS = ["Pendente", "Confirmado", "Enviado", "Entregue"];
+    const STATUS_COLORS = {
+      "Pendente": "text-amber-400",
+      "Confirmado": "text-blue-400",
+      "Enviado": "text-purple-400",
+      "Entregue": "text-green-400",
+      "Cancelado": "text-red-400"
+    };
+    function nextOrderNumber() {
+      const year = new Date().getFullYear();
+      const countThisYear = orders.filter(o => o.number.startsWith(`#${year}`)).length + 1;
+      return `#${year}${String(countThisYear).padStart(4, "0")}`;
+    }
+    function createOrderRecord() {
+      const c = getClientLogged();
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = getDiscount(subtotal);
+      const base = subtotal - discount;
+      const ship = shippingCost || 0;
+      const total = base + ship;
+
+      const order = {
+        id: "o_" + Date.now(),
+        number: nextOrderNumber(),
+        clientId: c ? c.id : null,
+        clientName: c ? c.name : "Cliente não logado",
+        clientUser: c ? c.user : null,
+        items: cart.map(i => ({ id: i.id, code: i.code, name: i.name, price: i.price, image: i.image, size: i.size, qty: i.qty })),
+        subtotal, discount, couponCode: appliedCoupon ? appliedCoupon.code : null,
+        shipping: ship, cep: document.getElementById("cepInput").value,
+        total,
+        status: "Pendente",
+        createdAt: new Date().toISOString(),
+        history: [{ status: "Pendente", at: new Date().toISOString() }]
+      };
+      orders.unshift(order);
+      saveOrders();
+      lastOrderId = order.id;
+      return order;
+    }
+    function renderClientOrders() {
+      const c = getClientLogged();
+      const container = document.getElementById("clientOrdersList");
+      const emptyBox = document.getElementById("noOrdersBox");
+      if (!c) { container.innerHTML = ""; emptyBox.classList.remove("hidden"); return; }
+      const myOrders = orders.filter(o => o.clientId === c.id);
+      if (myOrders.length === 0) { container.innerHTML = ""; emptyBox.classList.remove("hidden"); return; }
+      emptyBox.classList.add("hidden");
+      container.innerHTML = myOrders.map(o => `
+        <div class="bg-darkcard border border-neutral-800 rounded-lg p-4 hover:border-gold/60 transition">
+          <div class="flex justify-between items-start gap-3 flex-wrap">
+            <div class="text-xs space-y-1">
+              <p class="font-mono text-gold font-bold">${o.number}</p>
+              <p class="text-neutral-400 text-[11px]">${formatDate(o.createdAt)}</p>
+              <p class="text-white font-bold">${formatBRL(o.total)}</p>
+              <p class="text-[11px] ${STATUS_COLORS[o.status] || "text-neutral-400"} font-bold">Status: ${o.status}</p>
+            </div>
+            <button onclick="openOrderDetail('${o.id}')" class="bg-darkbg border border-gold/40 text-gold hover:bg-gold hover:text-black text-[11px] font-bold px-3 py-2 rounded transition">
+              <i class="fa-solid fa-eye mr-1" aria-hidden="true"></i> Detalhes
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+    function openOrderDetail(orderId) {
+      const o = orders.find(x => x.id === orderId);
+      if (!o) return;
+      const currentStatusIdx = ORDER_STATUS.indexOf(o.status);
+      document.getElementById("orderDetailTitle").textContent = `Pedido ${o.number}`;
+      document.getElementById("orderDetailContent").innerHTML = `
+        <div class="space-y-4 text-xs">
+          <div class="bg-black border border-neutral-800 rounded-lg p-3 space-y-1">
+            <div class="flex justify-between"><span class="text-neutral-400">Data</span><span class="text-white">${formatDate(o.createdAt)}</span></div>
+            <div class="flex justify-between"><span class="text-neutral-400">Status</span><span class="${STATUS_COLORS[o.status] || "text-neutral-400"} font-bold">${o.status}</span></div>
+            <div class="flex justify-between"><span class="text-neutral-400">Total</span><span class="text-gold font-bold">${formatBRL(o.total)}</span></div>
+          </div>
+
+          <div>
+            <h4 class="text-white font-bold uppercase text-[11px] mb-2">Timeline</h4>
+            <div class="status-timeline">
+              ${ORDER_STATUS.map((s, i) => `
+                <div class="status-step ${i <= currentStatusIdx ? "active" : ""}">
+                  <div class="dot">${i <= currentStatusIdx ? '<i class="fa-solid fa-check text-[10px]"></i>' : i + 1}</div>
+                  <span>${s}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-white font-bold uppercase text-[11px] mb-2">Itens</h4>
+            <div class="space-y-2">
+              ${o.items.map(it => `
+                <div class="flex gap-2 bg-black border border-neutral-800 p-2 rounded">
+                  <img src="${it.image}" alt="${it.name}" class="w-12 h-16 object-cover rounded" />
+                  <div class="flex-1 text-[11px]">
+                    <p class="text-white font-semibold">${it.name}</p>
+                    <p class="text-neutral-400">Tam: ${it.size} · Qtd: ${it.qty}</p>
+                    <p class="text-gold font-bold">${formatBRL(it.price * it.qty)}</p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="bg-black border border-neutral-800 rounded-lg p-3 space-y-1">
+            <div class="flex justify-between text-neutral-400"><span>Subtotal</span><span class="text-white">${formatBRL(o.subtotal)}</span></div>
+            ${o.discount > 0 ? `<div class="flex justify-between text-neutral-400"><span>Desconto${o.couponCode ? ` (${o.couponCode})` : ""}</span><span class="text-green-400">- ${formatBRL(o.discount)}</span></div>` : ""}
+            <div class="flex justify-between text-neutral-400"><span>Frete</span><span class="text-white">${o.shipping === 0 ? "GRÁTIS" : formatBRL(o.shipping)}</span></div>
+            <div class="flex justify-between font-bold pt-1 border-t border-neutral-800"><span class="text-white">Total</span><span class="text-gold">${formatBRL(o.total)}</span></div>
+          </div>
+        </div>
+      `;
+      openModal("orderDetailModal");
+    }
+    function closeOrderDetail() { closeModal("orderDetailModal"); }
+
+    function renderAdminOrders() {
+      const tbody = document.getElementById("adminOrdersBody");
+      const countEl = document.getElementById("adminOrdersCount");
+      countEl.textContent = `${orders.length} pedido(s)`;
+      if (orders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-neutral-500">Nenhum pedido ainda.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = orders.map(o => `
+        <tr class="hover:bg-neutral-900/50">
+          <td class="p-3 font-mono text-gold">${o.number}</td>
+          <td class="p-3 text-white">${o.clientName}</td>
+          <td class="p-3 text-neutral-400">${formatShortDate(o.createdAt)}</td>
+          <td class="p-3 text-white">${formatBRL(o.total)}</td>
+          <td class="p-3">
+            <select onchange="updateOrderStatus('${o.id}', this.value)" class="bg-darkbg border border-neutral-700 rounded px-2 py-1 text-[11px] ${STATUS_COLORS[o.status] || "text-white"}">
+              ${ORDER_STATUS.map(s => `<option value="${s}" ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+          </td>
+          <td class="p-3 text-right">
+            <button onclick="openOrderDetail('${o.id}')" class="text-gold hover:underline text-[11px]"><i class="fa-solid fa-eye mr-1" aria-hidden="true"></i>Ver</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+    function updateOrderStatus(orderId, newStatus) {
+      const o = orders.find(x => x.id === orderId);
+      if (!o) return;
+      o.status = newStatus;
+      o.history = o.history || [];
+      o.history.push({ status: newStatus, at: new Date().toISOString() });
+      saveOrders();
+      renderAdminOrders();
+      renderClientOrders();
+      showToast(`Pedido ${o.number} atualizado para "${newStatus}".`, "success");
+    }
+
+    // ============ FAVORITOS ============
+    function toggleFavorite(productId, evt) {
+      if (evt) evt.stopPropagation();
+      const idx = favorites.indexOf(productId);
+      if (idx > -1) { favorites.splice(idx, 1); showToast("Removido dos desejos.", "info"); }
+      else { favorites.push(productId); showToast("Adicionado aos desejos!", "success"); }
+      saveFavorites(); updateFavoritesUI(); renderProducts(); renderFavorites();
+    }
+    function updateFavoritesUI() { document.getElementById("headerFavCount").textContent = favorites.length; }
+    function toggleFavoritesDrawer(forceOpen = null) {
+      const drawer = document.getElementById("favoritesDrawer");
+      if (forceOpen === true) { openModal("favoritesDrawer"); renderFavorites(); }
+      else if (drawer.classList.contains("hidden")) { openModal("favoritesDrawer"); renderFavorites(); }
+      else closeModal("favoritesDrawer");
+    }
+    function renderFavorites() {
+      const container = document.getElementById("favoritesContainer");
+      if (favorites.length === 0) { container.innerHTML = `<p class="text-center text-neutral-500 text-xs py-12">Lista vazia.</p>`; return; }
+      const favProducts = products.filter(p => favorites.includes(p.id));
+      container.innerHTML = favProducts.map(p => `
+        <div class="flex gap-3 bg-darkbg border border-neutral-800 p-3 rounded">
+          <img src="${p.image}" alt="${p.name}" class="w-16 h-20 object-cover rounded" />
+          <div class="flex-1 text-xs space-y-1">
+            <p class="text-[10px] text-gold">${p.code}</p>
+            <h4 class="font-semibold text-white">${p.name}</h4>
+            <p class="font-bold text-gold">${formatBRL(p.price)}</p>
+            <div class="flex gap-2 pt-1">
+              <button onclick="openProductDetail(${p.id})" class="text-gold hover:underline text-[11px]"><i class="fa-solid fa-eye mr-1" aria-hidden="true"></i>Ver</button>
+              <button onclick="toggleFavorite(${p.id}); renderFavorites();" class="text-red-400 hover:underline text-[11px]"><i class="fa-solid fa-heart-crack mr-1" aria-hidden="true"></i>Remover</button>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+
+    // ============ CUPOM ============
+    function applyCoupon() {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      const resultEl = document.getElementById("couponResult");
+      if (!code) { resultEl.textContent = "Digite um cupom."; return; }
+      const coupon = STORE_CONFIG.coupons[code];
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      if (!coupon) { appliedCoupon = null; resultEl.textContent = "Cupom inválido."; updateCartUI(); return; }
+      if (subtotal < coupon.minSubtotal) { appliedCoupon = null; resultEl.textContent = `Mínimo ${formatBRL(coupon.minSubtotal)}.`; updateCartUI(); return; }
+      appliedCoupon = { code, ...coupon };
+      resultEl.textContent = `Cupom aplicado: ${coupon.type === "percent" ? coupon.value + "% OFF" : formatBRL(coupon.value) + " OFF"}`;
+      updateCartUI();
+      showToast("Cupom aplicado!", "success");
+    }
+    function getDiscount(subtotal) {
+      if (!appliedCoupon) return 0;
+      if (appliedCoupon.type === "percent") return subtotal * (appliedCoupon.value / 100);
+      return appliedCoupon.value;
+    }
+
+    // ============ PRODUTOS ============
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+      const inStockOnly = document.getElementById("inStockOnly").checked;
+      const pMin = parseFloat(document.getElementById("priceMin").value) || 0;
+      const pMax = parseFloat(document.getElementById("priceMax").value) || Infinity;
+
+      let filtered = products.filter(p => {
+        const matchCat = selectedCategory === "Todos" || p.category === selectedCategory;
+        const matchSearch = p.name.toLowerCase().includes(search) || p.code.toLowerCase().includes(search);
+        const totalStock = Object.values(p.stock).reduce((a, b) => a + b, 0);
+        const matchStock = !inStockOnly || totalStock > 0;
+        const matchSize = selectedSizeFilter === "Todos" || (p.stock[selectedSizeFilter] && p.stock[selectedSizeFilter] > 0);
+        const matchPrice = p.price >= pMin && p.price <= pMax;
+        return matchCat && matchSearch && matchStock && matchSize && matchPrice;
+      });
+
+      if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
+      if (sort === "newest") filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      document.getElementById("productCountLabel").textContent = `${filtered.length} produto(s)`;
+      renderActiveFilterChips(search, pMin, pMax);
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-neutral-500 text-xs">Nenhuma peça encontrada.</div>`;
+        document.getElementById("loadMoreWrap").classList.add("hidden");
+        return;
+      }
+
+      const visible = filtered.slice(0, currentPage * STORE_CONFIG.pageSize);
+      visible.forEach((p, i) => grid.appendChild(buildProductCard(p, i)));
+
+      const loadMoreWrap = document.getElementById("loadMoreWrap");
+      if (filtered.length > visible.length) loadMoreWrap.classList.remove("hidden");
+      else loadMoreWrap.classList.add("hidden");
+
+      observeReveals();
+      if (isAdminLogged()) renderAdminTable();
+    }
+
+    function buildProductCard(p, index) {
+      const totalStock = Object.values(p.stock).reduce((a, b) => a + b, 0);
+      const availableSizes = Object.entries(p.stock).filter(([_, qty]) => qty > 0);
+      const sizeOptionsHtml = availableSizes.length > 0
+        ? availableSizes.map(([size, qty]) => `<option value="${size}">${size} (${qty})</option>`).join("")
+        : `<option value="">Esgotado</option>`;
+      const isFav = favorites.includes(p.id);
+      const isNew = p.createdAt && (Date.now() - p.createdAt) < 86400000 * 7;
+      const isLow = totalStock > 0 && totalStock <= 3;
+
+      const card = document.createElement("div");
+      card.className = "product-card bg-darkcard border border-neutral-800 rounded-md overflow-hidden flex flex-col justify-between group reveal";
+      card.style.transitionDelay = `${Math.min(index * 40, 300)}ms`;
+      card.innerHTML = `
+        <div>
+          <div class="relative aspect-[3/4] bg-neutral-900 overflow-hidden">
+            <div class="absolute inset-0 bg-neutral-800 animate-pulse" id="skeleton-${p.id}" aria-hidden="true"></div>
+            <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async"
+              onload="document.getElementById('skeleton-${p.id}')?.remove()"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/1a1a1a/C49A6C?text=Sem+Imagem'; document.getElementById('skeleton-${p.id}')?.remove();"
+              class="relative w-full h-full object-cover group-hover:scale-105 transition duration-500 ${totalStock === 0 ? "opacity-40 grayscale" : ""}" />
+            <div class="card-overlay absolute inset-0 bg-black/55 flex items-center justify-center">
+              <button onclick="openProductDetail(${p.id})" class="bg-gold text-black font-bold text-[10px] uppercase tracking-wider px-4 py-2 rounded hover:bg-goldhover transition">
+                <i class="fa-solid fa-eye mr-1" aria-hidden="true"></i> Ver detalhes
+              </button>
+            </div>
+            <div class="absolute top-1.5 left-1.5 flex flex-col gap-1">
+              <span class="bg-black/80 text-gold text-[9px] sm:text-[10px] font-semibold px-2 py-0.5 rounded">${p.code}</span>
+              ${isNew ? '<span class="badge-new text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded">NOVO</span>' : ""}
+              ${isLow ? `<span class="badge-low text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded">Últimas ${totalStock}</span>` : ""}
+            </div>
+            <button onclick="toggleFavorite(${p.id}, event)" aria-label="Favoritar" class="fav-btn ${isFav ? "active" : ""} absolute top-1.5 right-1.5 w-8 h-8 rounded-full bg-black/70 text-white flex items-center justify-center hover:text-red-400 transition">
+              <i class="fa-${isFav ? "solid" : "regular"} fa-heart text-sm" aria-hidden="true"></i>
+            </button>
+            ${totalStock === 0 ? '<span class="absolute inset-0 flex items-center justify-center bg-black/55 text-red-400 font-bold uppercase tracking-wider text-xs">Esgotado</span>' : ""}
+          </div>
+          <div class="p-2.5 sm:p-4 space-y-1.5">
+            <h3 class="text-[11px] sm:text-xs font-semibold text-white uppercase line-clamp-2 min-h-[2rem]">${p.name}</h3>
+            <div>
+              <p class="text-sm sm:text-base font-bold text-gold">${formatBRL(p.price)}</p>
+              <p class="text-[10px] text-neutral-400">em até ${p.installments}x de ${formatBRL(p.price / p.installments)}</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-2.5 sm:p-4 pt-0 space-y-1.5">
+          <div class="flex items-center gap-1.5">
+            <select id="size-select-${p.id}" ${totalStock === 0 ? "disabled" : ""} aria-label="Tamanho para ${p.name}" class="flex-1 min-w-0 bg-darkbg border border-neutral-700 rounded px-1.5 py-1.5 text-[11px] text-white focus:border-gold focus:outline-none">${sizeOptionsHtml}</select>
+            <button onclick="openSizeModal()" title="Tabela de Medidas" aria-label="Tabela de medidas" class="p-1.5 bg-darkbg border border-neutral-700 rounded text-neutral-400 hover:text-gold shrink-0"><i class="fa-solid fa-ruler-horizontal text-[11px]" aria-hidden="true"></i></button>
+          </div>
+          <button onclick="addToCart(${p.id})" ${totalStock === 0 ? "disabled" : ""} class="w-full ${totalStock === 0 ? "bg-neutral-800 text-neutral-500 cursor-not-allowed" : "bg-gold hover:bg-goldhover text-black"} font-bold text-[10px] sm:text-xs uppercase tracking-wide py-2 rounded transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> <span>${totalStock === 0 ? "Esgotado" : "Adicionar"}</span>
+          </button>
+        </div>
+      `;
+      return card;
+    }
+
+    // ============ MODAL PRODUTO ============
+    function openProductDetail(productId) {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      currentDetailProductId = productId;
+      const allImages = [p.image, ...(p.images || [])].filter(Boolean);
+      const totalStock = Object.values(p.stock).reduce((a, b) => a + b, 0);
+      const availableSizes = Object.entries(p.stock).filter(([_, qty]) => qty > 0);
+      const sizeOptionsHtml = availableSizes.length > 0
+        ? availableSizes.map(([size, qty]) => `<option value="${size}">${size} (${qty})</option>`).join("")
+        : `<option value="">Esgotado</option>`;
+
+      document.getElementById("detailModalTitle").textContent = p.name;
+      document.getElementById("productDetailContent").innerHTML = `
+        <div class="p-4 bg-neutral-900 flex flex-col items-center justify-center">
+          <img id="detailMainImage" src="${allImages[0]}" alt="${p.name}" class="modal-product-img w-full rounded" />
+          ${allImages.length > 1 ? `
+            <div class="flex gap-2 mt-3 flex-wrap justify-center">
+              ${allImages.map((img, i) => `<img src="${img}" alt="Foto ${i+1}" onclick="changeDetailImage('${img}', this)" class="thumb ${i === 0 ? "active" : ""} w-14 h-16 object-cover rounded" />`).join("")}
+            </div>` : ""}
+        </div>
+        <div class="p-5 space-y-3">
+          <div>
+            <p class="text-[10px] text-gold uppercase tracking-wider">${p.code} · ${p.category}</p>
+            <h3 class="font-serif text-2xl text-white mt-1">${p.name}</h3>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-gold">${formatBRL(p.price)}</p>
+            <p class="text-[11px] text-neutral-400">em até ${p.installments}x de ${formatBRL(p.price / p.installments)} sem juros</p>
+          </div>
+          ${p.description ? `<p class="text-xs text-neutral-300 leading-relaxed">${p.description}</p>` : ""}
+          ${p.composition ? `<p class="text-[11px] text-neutral-400"><strong class="text-white">Composição:</strong> ${p.composition}</p>` : ""}
+          <div class="pt-2">
+            <label for="detailSizeSelect" class="text-[11px] text-neutral-400 uppercase block mb-1">Tamanho</label>
+            <div class="flex gap-2">
+              <select id="detailSizeSelect" ${totalStock === 0 ? "disabled" : ""} class="flex-1 bg-darkbg border border-neutral-700 rounded px-3 py-2 text-xs text-white">${sizeOptionsHtml}</select>
+              <button onclick="openSizeModal()" title="Tabela de Medidas" aria-label="Tabela de medidas" class="p-2 bg-darkbg border border-neutral-700 rounded text-neutral-400 hover:text-gold"><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="addToCartFromDetail(${p.id})" ${totalStock === 0 ? "disabled" : ""} class="flex-1 ${totalStock === 0 ? "bg-neutral-800 text-neutral-500 cursor-not-allowed" : "bg-gold hover:bg-goldhover text-black"} font-bold text-xs uppercase py-3 rounded transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> ${totalStock === 0 ? "Esgotado" : "Adicionar à Sacola"}
+            </button>
+            <button onclick="toggleFavorite(${p.id}); closeProductDetail();" class="px-4 bg-darkbg border border-neutral-700 rounded text-neutral-400 hover:text-red-400"><i class="fa-${favorites.includes(p.id) ? "solid" : "regular"} fa-heart" aria-hidden="true"></i></button>
+          </div>
+          <div class="pt-3 border-t border-neutral-800 space-y-1.5">
+            <p class="text-[11px] text-neutral-400"><i class="fa-solid fa-lock text-gold mr-1" aria-hidden="true"></i> Compra segura</p>
+            <p class="text-[11px] text-neutral-400"><i class="fa-solid fa-arrows-rotate text-gold mr-1" aria-hidden="true"></i> Primeira troca grátis</p>
+            <p class="text-[11px] text-neutral-400"><i class="fa-solid fa-box text-gold mr-1" aria-hidden="true"></i> Envio discreto</p>
+          </div>
+          <div class="pt-3 border-t border-neutral-800">
+            <h4 class="text-[11px] font-bold text-white uppercase mb-2">Avaliações</h4>
+            <div class="flex items-center gap-2 text-gold text-sm">
+              <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+              <span class="text-neutral-400 text-[11px]">4.8 · 47 avaliações</span>
+            </div>
+            <p class="text-[10px] text-neutral-500 mt-1">"Produto maravilhoso, chegou rápido e muito discreto!" — Maria S.</p>
+          </div>
+        </div>
+      `;
+      openModal("productDetailModal");
+    }
+    function changeDetailImage(src, el) {
+      document.getElementById("detailMainImage").src = src;
+      document.querySelectorAll("#productDetailContent .thumb").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+    }
+    function addToCartFromDetail(productId) {
+      const sel = document.getElementById("detailSizeSelect");
+      const size = sel ? sel.value : null;
+      if (!size) return;
+      const product = products.find(p => p.id === productId);
+      const availableStock = product.stock[size] || 0;
+      const existingItem = cart.find(item => item.id === productId && item.size === size);
+      const currentQty = existingItem ? existingItem.qty : 0;
+      if (currentQty + 1 > availableStock) { showToast("Estoque insuficiente.", "error"); return; }
+      if (existingItem) existingItem.qty += 1;
+      else cart.push({ id: product.id, code: product.code, name: product.name, price: product.price, image: product.image, size, qty: 1 });
+      saveCart(); updateCartUI();
+      closeProductDetail();
+      showToast(`${product.name} adicionado!`, "success");
+    }
+    function closeProductDetail() { closeModal("productDetailModal"); }
+
+    // ============ CHIPS ============
+    function renderActiveFilterChips(search, pMin, pMax) {
+      const container = document.getElementById("activeFilters");
+      const chips = [];
+      if (selectedCategory !== "Todos") chips.push(`<span class="filter-chip">Categoria: ${selectedCategory} <button onclick="filterCategory('Todos')" aria-label="Remover">×</button></span>`);
+      if (selectedSizeFilter !== "Todos") chips.push(`<span class="filter-chip">Tamanho: ${selectedSizeFilter} <button onclick="toggleSizeFilter('Todos')" aria-label="Remover">×</button></span>`);
+      if (search) chips.push(`<span class="filter-chip">Busca: "${search}" <button onclick="document.getElementById('searchInput').value=''; renderProducts();" aria-label="Remover">×</button></span>`);
+      if (pMin > 0) chips.push(`<span class="filter-chip">Mín: ${formatBRL(pMin)} <button onclick="document.getElementById('priceMin').value=''; renderProducts();" aria-label="Remover">×</button></span>`);
+      if (pMax < Infinity) chips.push(`<span class="filter-chip">Máx: ${formatBRL(pMax)} <button onclick="document.getElementById('priceMax').value=''; renderProducts();" aria-label="Remover">×</button></span>`);
+      if (chips.length > 0) {
+        container.innerHTML = chips.join("") + `<button onclick="resetFilters()" class="text-[11px] text-neutral-400 hover:text-gold underline ml-1">Limpar tudo</button>`;
+      } else {
+        container.innerHTML = "";
+      }
+    }
+    function loadMoreProducts() { currentPage++; renderProducts(); }
+    function filterCategory(cat) {
+      selectedCategory = cat; currentPage = 1;
+      document.getElementById("currentCategoryTitle").textContent = cat === "Todos" ? "Todas as Peças" : cat;
+      document.getElementById("breadcrumbCategory").textContent = cat === "Todos" ? "Todas as Peças" : cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.classList.remove("text-gold", "font-bold");
+        if (btn.textContent.includes(cat) || (cat === "Todos" && btn.textContent.includes("Todas"))) btn.classList.add("text-gold", "font-bold");
+      });
+      renderProducts();
+    }
+    function toggleSizeFilter(size) {
+      selectedSizeFilter = size; currentPage = 1;
+      document.querySelectorAll(".size-filter-btn").forEach(btn => {
+        btn.className = "size-filter-btn bg-darkbg border border-neutral-700 text-xs px-2.5 py-1 rounded hover:border-gold";
+        btn.setAttribute("aria-pressed", "false");
+        if (btn.textContent === size) { btn.className = "size-filter-btn bg-gold text-black font-bold text-xs px-2.5 py-1 rounded"; btn.setAttribute("aria-pressed", "true"); }
+      });
+      renderProducts();
+    }
+    function resetFilters() {
+      selectedCategory = "Todos"; selectedSizeFilter = "Todos"; currentPage = 1;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "default";
+      document.getElementById("inStockOnly").checked = false;
+      document.getElementById("priceMin").value = "";
+      document.getElementById("priceMax").value = "";
+      filterCategory("Todos"); toggleSizeFilter("Todos");
+    }
+
+    // ============ SACOLA ============
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const sizeSelect = document.getElementById(`size-select-${productId}`);
+      const size = sizeSelect ? sizeSelect.value : null;
+      if (!product || !size) return;
+      const availableStock = product.stock[size] || 0;
+      const existingItem = cart.find(item => item.id === productId && item.size === size);
+      const currentQtyInCart = existingItem ? existingItem.qty : 0;
+      if (currentQtyInCart + 1 > availableStock) { showToast(`Estoque insuficiente (${availableStock} un.).`, "error"); return; }
+      if (existingItem) existingItem.qty += 1;
+      else cart.push({ id: product.id, code: product.code, name: product.name, price: product.price, image: product.image, size, qty: 1 });
+      saveCart(); updateCartUI();
+      showToast(`${product.name} adicionado!`, "success");
+    }
+    function updateCartQty(index, delta) {
+      const item = cart[index];
+      const product = products.find(p => p.id === item.id);
+      const maxStock = product ? (product.stock[item.size] || 0) : 0;
+      if (delta > 0 && item.qty + delta > maxStock) { showToast("Limite de estoque.", "error"); return; }
+      item.qty += delta;
+      if (item.qty <= 0) cart.splice(index, 1);
+      saveCart(); updateCartUI();
+    }
+    function updateCartUI() {
+      const container = document.getElementById("cartItemsContainer");
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const discount = getDiscount(subtotal);
+      document.getElementById("headerCartCount").textContent = totalItems;
+      document.getElementById("bottomCartCount").textContent = totalItems;
+      document.getElementById("headerCartTotal").textContent = formatBRL(subtotal - discount);
+      document.getElementById("cartSubtotal").textContent = formatBRL(subtotal);
+      const discountRow = document.getElementById("discountRow");
+      if (discount > 0) { discountRow.style.display = "flex"; document.getElementById("cartDiscount").textContent = "- " + formatBRL(discount); }
+      else discountRow.style.display = "none";
+      if (document.getElementById("cepInput").value.replace(/\D/g, "").length === 8) calculateShipping(true);
+      else updateGrandTotal(subtotal - discount, 0);
+      if (cart.length === 0) { container.innerHTML = `<p class="text-center text-neutral-500 text-xs py-12">Sacola vazia.</p>`; return; }
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-3 bg-darkbg border border-neutral-800 p-3 rounded">
+          <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-16 h-20 object-cover rounded" />
+          <div class="flex-1 text-xs space-y-1">
+            <p class="text-[10px] text-gold">${item.code}</p>
+            <h4 class="font-semibold text-white line-clamp-1">${item.name}</h4>
+            <p class="text-neutral-400">Tam.: <strong class="text-white">${item.size}</strong></p>
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-bold text-gold">${formatBRL(item.price * item.qty)}</span>
+              <div class="flex items-center gap-2 bg-darkcard border border-neutral-700 rounded px-2 py-0.5">
+                <button onclick="updateCartQty(${idx}, -1)" aria-label="Diminuir" class="text-neutral-400 hover:text-white">-</button>
+                <span aria-live="polite">${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" aria-label="Aumentar" class="text-neutral-400 hover:text-white">+</button>
+              </div>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+    async function calculateShipping(silent = false) {
+      const cep = document.getElementById("cepInput").value.replace(/\D/g, "");
+      const resultEl = document.getElementById("shippingResult");
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = getDiscount(subtotal);
+      const base = subtotal - discount;
+      if (cep.length !== 8) { if (!silent) { resultEl.textContent = "CEP inválido."; showToast("CEP inválido.", "error"); } return; }
+      if (!silent) {
+        try {
+          const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+          const data = await res.json();
+          if (data.erro) { resultEl.textContent = "CEP não encontrado."; showToast("CEP não encontrado.", "error"); shippingCost = null; return; }
+        } catch {}
+      }
+      if (base >= STORE_CONFIG.freeShippingThreshold && base > 0) {
+        shippingCost = 0; resultEl.textContent = "Frete Grátis (5 a 8 dias úteis).";
+        document.getElementById("cartShipping").textContent = "GRÁTIS";
+      } else {
+        const prefix = parseInt(cep.substring(0, 2));
+        if (prefix >= 30 && prefix <= 39) shippingCost = 16.90;
+        else if (prefix >= 1 && prefix <= 29) shippingCost = 22.90;
+        else shippingCost = 32.90;
+        resultEl.textContent = `Envio: ${formatBRL(shippingCost)} (4 a 9 dias úteis)`;
+        document.getElementById("cartShipping").textContent = formatBRL(shippingCost);
+      }
+      updateGrandTotal(base, shippingCost);
+    }
+    function updateGrandTotal(base, ship) { document.getElementById("cartGrandTotal").textContent = formatBRL(base + (ship || 0)); }
+    function toggleCart(forceOpen = null) {
+      const drawer = document.getElementById("cartDrawer");
+      if (forceOpen === true) openModal("cartDrawer");
+      else if (drawer.classList.contains("hidden")) openModal("cartDrawer");
+      else closeModal("cartDrawer");
+    }
+    function clearCart() {
+      if (cart.length === 0) return;
+      if (!confirm("Esvaziar a sacola? Todos os itens serão removidos.")) return;
+      cart = [];
+      appliedCoupon = null;
+      saveCart();
+      updateCartUI();
+      showToast("Sacola esvaziada.", "info");
+    }
+
+    // ============ CHECKOUT ============
+    function checkoutWhatsApp() {
+      if (cart.length === 0) { showToast("Adicione pelo menos um produto.", "error"); return; }
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = getDiscount(subtotal);
+      const base = subtotal - discount;
+      const shipText = shippingCost === null ? "A combinar" : (shippingCost === 0 ? "GRÁTIS" : formatBRL(shippingCost));
+      const total = base + (shippingCost || 0);
+
+      document.getElementById("confirmSubtotal").textContent = formatBRL(subtotal);
+      document.getElementById("confirmDiscountRow").style.display = discount > 0 ? "flex" : "none";
+      document.getElementById("confirmDiscount").textContent = "- " + formatBRL(discount);
+      document.getElementById("confirmShipping").textContent = shipText;
+      document.getElementById("confirmTotal").textContent = formatBRL(total);
+      openModal("checkoutConfirmModal");
+    }
+
+    function confirmCheckoutAndSend() {
+      const cep = document.getElementById("cepInput").value;
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = getDiscount(subtotal);
+      const base = subtotal - discount;
+      const shipText = shippingCost === null ? "A combinar" : (shippingCost === 0 ? "GRÁTIS" : formatBRL(shippingCost));
+      const total = base + (shippingCost || 0);
+
+      const order = createOrderRecord();
+
+      cart.forEach(item => {
+        const prod = products.find(p => p.id === item.id);
+        if (prod && prod.stock[item.size] >= item.qty) prod.stock[item.size] -= item.qty;
+      });
+      saveToStorage();
+
+      let msg = `*NOVO PEDIDO - MANIA DE MULHER*\n*Nº ${order.number}*\n\n`;
+      const c = getClientLogged();
+      if (c) {
+        const defaultAddr = c.addresses.find(a => a.isDefault) || c.addresses[0];
+        msg += `*Cliente:* ${c.name} (@${c.user})\n`;
+        if (defaultAddr) {
+          msg += `*Endereço:* ${defaultAddr.street}, ${defaultAddr.number}${defaultAddr.complement ? " - " + defaultAddr.complement : ""}\n`;
+          msg += `   ${defaultAddr.neighborhood} — ${defaultAddr.city}/${defaultAddr.state}\n`;
+          msg += `   CEP: ${defaultAddr.cep}\n`;
+          if (defaultAddr.reference) msg += `   Ref.: ${defaultAddr.reference}\n`;
+          msg += `\n`;
+        }
+      }
+      cart.forEach(item => {
+        msg += `• *${item.qty}x* ${item.name} (${item.code})\n   Tam: *${item.size}* | ${formatBRL(item.price * item.qty)}\n`;
+      });
+      msg += `\n*Subtotal:* ${formatBRL(subtotal)}`;
+      if (discount > 0) msg += `\n*Cupom (${appliedCoupon.code}):* - ${formatBRL(discount)}`;
+      msg += `\n*CEP:* ${cep || "Não informado"} | *Frete:* ${shipText}`;
+      msg += `\n*Total:* ${formatBRL(total)}\n\nOlá! Gostaria de confirmar disponibilidade.`;
+
+      cart = [];
+      appliedCoupon = null;
+      saveCart();
+      updateCartUI();
+      renderProducts();
+      closeModal("checkoutConfirmModal");
+      toggleCart(false);
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+
+      document.getElementById("successOrderNumber").textContent = order.number;
+      openModal("orderSuccessModal");
+      setTimeout(launchConfetti, 150);
+
+      renderAdminOrders();
+      renderClientOrders();
+    }
+
+    function closeOrderSuccessAndGoToOrders() {
+      closeModal("orderSuccessModal");
+      if (isClientLogged()) {
+        document.getElementById("clientPanel").scrollIntoView({ behavior: "smooth" });
+        showClientTab("orders");
+      } else {
+        showToast("Faça login para acompanhar seus pedidos.", "info");
+        openModal("clientAuthModal");
+        showClientLogin();
+      }
+    }
+
+    // ============ ADMIN TABLE ============
+    function animateNumber(el, target) {
+      const start = parseInt(el.textContent) || 0;
+      if (start === target) return;
+      const duration = 600, startTime = performance.now();
+      function tick(now) {
+        const p = Math.min((now - startTime) / duration, 1);
+        el.textContent = Math.floor(start + (target - start) * p);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(tick);
+    }
+    function renderAdminTable() {
+      const tbody = document.getElementById("adminTableBody");
+      let totalUnits = 0, lowStock = 0, outStock = 0;
+      tbody.innerHTML = products.map(p => {
+        const sum = Object.values(p.stock).reduce((a, b) => a + b, 0);
+        totalUnits += sum;
+        if (sum === 0) outStock++;
+        else if (sum <= 3) lowStock++;
+        const stockBadges = Object.entries(p.stock).filter(([_, q]) => q > 0)
+          .map(([s, q]) => `<span class="inline-block bg-neutral-800 border border-neutral-700 px-1.5 py-0.5 rounded mr-1 mb-1">${s}: <strong class="text-gold">${q}</strong></span>`).join("") || `<span class="text-red-400">Sem estoque</span>`;
+        return `<tr class="hover:bg-neutral-900/50">
+          <td class="p-3 font-mono text-gold">${p.code}</td>
+          <td class="p-3 font-medium text-white">${p.name}</td>
+          <td class="p-3 text-neutral-400">${p.category}</td>
+          <td class="p-3 text-white">${formatBRL(p.price)}</td>
+          <td class="p-3">${stockBadges}</td>
+          <td class="p-3 text-right space-x-2 whitespace-nowrap">
+            <button onclick="openProductForm(${p.id})" class="text-gold hover:underline"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button>
+            <button onclick="deleteProduct(${p.id})" class="text-red-400 hover:underline"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+          </td>
+        </tr>`;
+      }).join("");
+      animateNumber(document.getElementById("statModels"), products.length);
+      animateNumber(document.getElementById("statUnits"), totalUnits);
+      animateNumber(document.getElementById("statLow"), lowStock);
+      animateNumber(document.getElementById("statOut"), outStock);
+    }
+    function openProductForm(id = null) {
+      openModal("productModal");
+      if (id) {
+        const p = products.find(item => item.id === id);
+        document.getElementById("productModalTitle").textContent = "Editar Produto";
+        document.getElementById("prodId").value = p.id;
+        document.getElementById("prodCode").value = p.code;
+        document.getElementById("prodCategory").value = p.category;
+        document.getElementById("prodName").value = p.name;
+        document.getElementById("prodPrice").value = p.price.toFixed(2).replace(".", ",");
+        document.getElementById("prodInstallments").value = p.installments;
+        document.getElementById("prodImage").value = p.image;
+        document.getElementById("prodImages").value = (p.images || []).join("\n");
+        document.getElementById("prodDescription").value = p.description || "";
+        document.getElementById("prodComposition").value = p.composition || "";
+        document.getElementById("stockP").value = p.stock.P || 0;
+        document.getElementById("stockM").value = p.stock.M || 0;
+        document.getElementById("stockG").value = p.stock.G || 0;
+        document.getElementById("stockGG").value = p.stock.GG || 0;
+        document.getElementById("stock48").value = p.stock["48"] || 0;
+        document.getElementById("stock50").value = p.stock["50"] || 0;
+        document.getElementById("stock52").value = p.stock["52"] || 0;
+        document.getElementById("stockUN").value = p.stock.UN || 0;
+      } else {
+        document.getElementById("productModalTitle").textContent = "Adicionar Novo Produto";
+        document.getElementById("prodId").value = "";
+        document.getElementById("prodCode").value = "";
+        document.getElementById("prodName").value = "";
+        document.getElementById("prodPrice").value = "";
+        document.getElementById("prodInstallments").value = 3;
+        document.getElementById("prodImage").value = "";
+        document.getElementById("prodImages").value = "";
+        document.getElementById("prodDescription").value = "";
+        document.getElementById("prodComposition").value = "";
+        ["stockP","stockM","stockG","stockGG","stock48","stock50","stock52","stockUN"].forEach(k => document.getElementById(k).value = 0);
+      }
+    }
+    function closeProductModal() { closeModal("productModal"); }
+    function saveProduct(e) {
+      e.preventDefault();
+      const idVal = document.getElementById("prodId").value;
+      const priceStr = document.getElementById("prodPrice").value.replace(",", ".");
+      const price = parseFloat(priceStr);
+      const code = document.getElementById("prodCode").value.trim();
+      if (isNaN(price) || price <= 0) { showToast("Preço inválido.", "error"); return; }
+      if (products.some(p => p.code.toLowerCase() === code.toLowerCase() && p.id !== (idVal ? parseInt(idVal) : -1))) {
+        showToast("Código já existe.", "error"); return;
+      }
+      const extraImages = document.getElementById("prodImages").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const existingProduct = idVal ? products.find(p => p.id === parseInt(idVal)) : null;
+      const productData = {
+        id: idVal ? parseInt(idVal) : Date.now(),
+        code,
+        category: document.getElementById("prodCategory").value,
+        name: document.getElementById("prodName").value.trim(),
+        price,
+        installments: parseInt(document.getElementById("prodInstallments").value) || 1,
+        image: document.getElementById("prodImage").value.trim(),
+        images: extraImages,
+        description: document.getElementById("prodDescription").value.trim(),
+        composition: document.getElementById("prodComposition").value.trim(),
+        stock: {
+          P: Math.max(0, parseInt(document.getElementById("stockP").value) || 0),
+          M: Math.max(0, parseInt(document.getElementById("stockM").value) || 0),
+          G: Math.max(0, parseInt(document.getElementById("stockG").value) || 0),
+          GG: Math.max(0, parseInt(document.getElementById("stockGG").value) || 0),
+          "48": Math.max(0, parseInt(document.getElementById("stock48").value) || 0),
+          "50": Math.max(0, parseInt(document.getElementById("stock50").value) || 0),
+          "52": Math.max(0, parseInt(document.getElementById("stock52").value) || 0),
+          UN: Math.max(0, parseInt(document.getElementById("stockUN").value) || 0),
+        },
+        createdAt: existingProduct ? existingProduct.createdAt : Date.now()
+      };
+      if (idVal) products[products.findIndex(p => p.id === parseInt(idVal))] = productData;
+      else products.unshift(productData);
+      saveToStorage(); closeProductModal(); renderProducts();
+      showToast("Produto salvo!", "success");
+    }
+    function deleteProduct(id) {
+      if (confirm("Excluir produto?")) {
+        products = products.filter(p => p.id !== id);
+        saveToStorage(); renderProducts();
+        showToast("Produto excluído.", "info");
+      }
+    }
+    function exportData() {
+      const data = { produtos: products, pedidos: orders, clientes: clients };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "mania-de-mulher-backup.json"; a.click();
+      showToast("Backup gerado!", "success");
+    }
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed)) {
+            products = parsed;
+          } else {
+            products = parsed.produtos || products;
+            orders = parsed.pedidos || orders;
+            clients = Array.isArray(parsed.clientes) ? parsed.clientes : clients;
+            saveOrders(); saveClients();
+          }
+          saveToStorage(); renderProducts(); renderAdminOrders();
+          showToast("Backup restaurado!", "success");
+        } catch { showToast("Arquivo inválido.", "error"); }
+      };
+      reader.readAsText(file);
+    }
+    function subscribeNewsletter(e) {
+      e.preventDefault();
+      const email = document.getElementById("newsletterEmail").value.trim();
+      const list = safeJsonParse("mdm_newsletter", []);
+      if (!list.includes(email)) { list.push(email); safeSetItem(localStorage, "mdm_newsletter", JSON.stringify(list)); }
+      document.getElementById("newsletterEmail").value = "";
+      showToast("Inscrição realizada! Obrigada.", "success");
+    }
+    function openSizeModal() { openModal("sizeModal"); }
+    function closeSizeModal() { closeModal("sizeModal"); }
+    function openPrivacyModal() { openModal("privacyModal"); }
+    function closePrivacyModal() { closeModal("privacyModal"); }
+  </script>
+</body>
+</html>
